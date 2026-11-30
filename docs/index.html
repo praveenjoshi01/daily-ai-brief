@@ -1,105 +1,97 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily AI Brief 2026-11-29</title><style>:root{--bg:#f6f5f1;--fg:#1c1c1a;--card:#fff;--bd:#dedbd2;--ac:#b4441f;--mu:#6b6a64;--warn:#8a6d12}@media(prefers-color-scheme:dark){:root{--bg:#151513;--fg:#ecebe6;--card:#1f1f1c;--bd:#33332f;--ac:#f08a5d;--mu:#a3a29a;--warn:#e0c060}}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily AI Brief 2026-11-30</title><style>:root{--bg:#f6f5f1;--fg:#1c1c1a;--card:#fff;--bd:#dedbd2;--ac:#b4441f;--mu:#6b6a64;--warn:#8a6d12}@media(prefers-color-scheme:dark){:root{--bg:#151513;--fg:#ecebe6;--card:#1f1f1c;--bd:#33332f;--ac:#f08a5d;--mu:#a3a29a;--warn:#e0c060}}
 body{background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,serif;max-width:1000px;margin:auto;padding:24px 16px}a{color:var(--ac)}h1{margin:0}h2{border-bottom:2px solid var(--ac);padding-bottom:4px;margin-top:32px}h3{margin:.4em 0;font-size:1.05em}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.c{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:10px 14px}.lead{grid-column:1/-1;border-color:var(--ac);border-width:2px}.tag{background:var(--ac);color:#fff;font:700 11px sans-serif;padding:2px 6px;border-radius:3px}.tag.w{background:var(--warn)}.gr{font:600 11px sans-serif;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}.sub,.src{color:var(--mu);font-size:.9em}.why{font-size:.95em}.note{border-left:3px solid var(--ac);padding:4px 12px;color:var(--mu)}
 </style>
 </head><body>
-<h1>Daily AI Brief — 2026-11-29</h1>
-<p class="sub">No new newsletter editions had arrived when this ran (Sunday). Read this run: AINews (Nov 28) in full, TLDR AI and TLDR Dev (Nov 27) for items not yet covered, and the DX newsletter (Nov 27). The lead paper and HyperHarness were read in full on alphaXiv. Grounding labels show source strength. <a href="archive/">Archive</a></p>
-<p class="note">Ten items. Today&#x27;s theme: when more agents help. The lead is a Stanford, Berkeley and NVIDIA paper that grades agent teams against the same token budget spent on independent agents. Teams won only when each agent held facts the others lacked, and passing facts beat debating them, 0.959 to 0.688. A practitioner&#x27;s manager-session write-up, a critique of orchestrator apps and a veteran&#x27;s essay look at the same question from the engineering side. Weaker-sourced items are marked.</p>
+<h1>Daily AI Brief — 2026-11-30</h1>
+<p class="sub">Four newsletter emails had arrived (all dated Nov 29): Peter Yang&#x27;s Snowflake episode and Lenny&#x27;s episode with Simon Willison (only the free summary of each was readable in the inbox), Luiza Jarovsky&#x27;s reading list, and one unlisted tools newsletter. No TLDR AI or AINews edition for Nov 29 or 30 was available when this ran. The rest came from the Hacker News front pages for Nov 29 and 30 and Simon Willison&#x27;s blog, with primary pages fetched. The lead paper&#x27;s main text and parts of its appendix were read. Grounding labels show source strength. <a href="archive/">Archive</a></p>
+<p class="note">Nine items. The lead is an inference paper: Floodgates makes looped language models decode up to 7.5x faster by letting one loop of the model draft a block of tokens that the full model then checks, with the weights frozen. The gain drops to 2.1x to 2.7x at full batch, and the models are small research ones. Also today: a Google CLI billing change that was reversed after four days, a paper where coding agents backdoor vision models by editing weights, and a home-built agent factory. Weaker-sourced items are marked.</p>
 <h2>Lead Story</h2>
 <div class="g">
 <div class="c lead">
 <span class="tag">LEAD</span> <span class="gr">Lead Story</span>
-<h3>Stanford, Berkeley and NVIDIA: at equal token budgets, agent teams beat independent agents only when the facts are split, and passing facts beats debating them, 0.959 to 0.688</h3>
-<p class="sub"><em>Grounding: Primary (arXiv 2611.32606v1, Nov 24, full text read on alphaXiv). Relayed by AINews (Nov 28) from a social post. No independent technical review found, so every figure is the authors&#x27; own. The code repo named in the paper was not checked.</em></p>
-<p>The paper grades a team against independent agents that spend the same tokens, at three levels: one agent, their majority vote, and the case where any one of them is right. On six benchmarks where every agent sees the whole task, re-implemented debate, blackboard and coordinator methods never beat the vote. On HiddenBench, where each of four agents holds part of the facts, a two-round debate scored 0.688 and forwarding the raw facts scored 0.959 for fewer tokens. Agents left to organise themselves gained 18 points and spent about two thirds of their tokens on coordination.</p>
-<p class="why"><strong>Why it matters:</strong> Before adding agents, ask what each one would know that the others don&#x27;t. If the answer is nothing, sample and vote. If they hold different facts, pass the facts along and leave the conclusions out.</p>
-<p class="src">Sources: <a href="https://arxiv.org/abs/2611.32606">arXiv 2611.32606: Recursive Collective Intelligence</a> · <a href="https://news.smol.ai/">AINews, Nov 28</a></p>
+<h3>EPFL, Maryland and KAIST: Floodgates decodes looped language models up to 7.5x faster by having one loop draft a block of tokens, with the weights frozen</h3>
+<p class="sub"><em>Grounding: Primary (arXiv 2611.33896v1, Nov 25; main text and parts of the appendix read on alphaXiv) and the code repo README (fetched). A Hacker News thread on Nov 30 raised questions but added no independent measurements, so every figure is the authors&#x27; own.</em></p>
+<p>Looped models run the same block of layers several times per token. Floodgates appends 8 or 12 mask tokens, runs that block once to draft them all, and has the full model check the block in one step. Small LoRA adapters teach the drafting and switch on only then, so the base weights stay frozen. Averaged over benchmarks at batch size one, speedups run from 3.7x to 7.5x across seven models. At the largest batch that fits on one A100 the gain is 2.1x to 2.7x. The appendix notes outputs differed from plain decoding on up to seven problems per task because of floating-point rounding.</p>
+<p class="why"><strong>Why it matters:</strong> If you serve small models, the drafter&#x27;s acceptance rate decides whether speculative decoding pays off. This shows a drafter that uses the whole model. It applies to looped models only, and none of the seven tested is larger than 3.5B.</p>
+<p class="src">Sources: <a href="https://arxiv.org/abs/2611.33896">arXiv 2611.33896: Looped Models are Fast Multi-Token Predictors</a> · <a href="https://github.com/MisakiTaro0414/floodgates">GitHub: MisakiTaro0414/floodgates</a> · <a href="https://news.ycombinator.com/item?id=50694426">Hacker News discussion</a></p>
 </div>
 </div>
 <h2>Frontier Labs</h2>
 <div class="g">
 <div class="c">
 <span class="gr">Frontier Labs</span>
-<h3>Gemini team publishes a deep-research skill of about two dozen lines: 3 to 5 sub-questions, parallel subagents capped at 8 to 12 steps, primary sources only</h3>
-<p class="sub"><em>Grounding: Primary (the google-gemini/demolab README and the skill file, both fetched). The repo says it is not an officially supported Google product. The over-90% preference figure is the repo&#x27;s own claim, with no method published. Relayed by AINews (Nov 28).</em></p>
-<p>The skill splits a broad topic into 3 to 5 non-overlapping sub-questions and gives each to a subagent with its own angle and a cap of 8 to 12 searches or tool steps. Subagents must check claims against primary sources and return partial findings when the budget runs out. A stalled subagent is cancelled. The README says judges preferred output with the skill more than 90% of the time across hundreds of blind tests on Gemini 4 models.</p>
-<p class="why"><strong>Why it matters:</strong> A short instruction file can carry a whole research workflow. The step cap and the cancel rule are worth copying into your own subagent prompts.</p>
-<p class="src">Sources: <a href="https://github.com/google-gemini/demolab">GitHub: google-gemini/demolab</a></p>
-</div>
-<div class="c">
-<span class="gr">Frontier Labs</span>
-<h3>DeepSeek documents deferred tool loading: tool schemas are appended late so the cached prefix stays valid</h3>
-<p class="sub"><em>Grounding: Primary (DeepSeek API docs, fetched). The page carries no date. Relayed by AINews (Nov 28) from a social post.</em></p>
-<p>Tools can be declared up front and loaded later. A loaded tool&#x27;s schema is appended after the existing history, so earlier cached input still matches and only the new part is billed as fresh input. The docs say it works only on deepseek-flash, through the Anthropic-style and Responses-style interfaces. On deepseek-v4-pro the setting is ignored and all tools load at the start. Chat Completions does not support it.</p>
-<p class="why"><strong>Why it matters:</strong> If your agent carries dozens of tool definitions, loading them on demand cuts input cost without breaking the cache. Check model support before you rely on it.</p>
-<p class="src">Sources: <a href="https://api-docs.deepseek.com/guides/tool_calls">DeepSeek API docs: tool calls</a></p>
+<h3>Google&#x27;s Antigravity CLI billed custom agents at four times the quota per token, called it intentional, then reversed it four days after the report</h3>
+<p class="sub"><em>Grounding: Primary (GitHub issue #1890 in google-antigravity/antigravity-cli, fetched, including the maintainer&#x27;s replies). The 4x figure is the reporter&#x27;s own measurement. One other user on an enterprise plan did not reproduce it. Seen on the Hacker News front page (Nov 29).</em></p>
+<p>A user reported on Nov 26 that version 1.5.17 used 4.00 times the weekly and five-hour quota per token when run with a custom agent, compared with 1.5.16. The default agent was unchanged. A maintainer replied the next day that the higher rate was intentional and closed the issue. On Nov 30 the same maintainer wrote that the change had been reverted and cited abuse prevention as the original aim.</p>
+<p class="why"><strong>Why it matters:</strong> Subscription quotas for coding agents can change without a changelog entry. If you build on one, log quota burned per token so you notice within a day.</p>
+<p class="src">Sources: <a href="https://github.com/google-antigravity/antigravity-cli/issues/1890">GitHub issue #1890: google-antigravity/antigravity-cli</a></p>
 </div>
 </div>
 <h2>Research</h2>
 <div class="g">
 <div class="c">
 <span class="gr">Research</span>
-<h3>HyperHarness: a trained generator writes each user&#x27;s memory code in one pass, and matches long-context prompting with 90.32% fewer answer-time tokens</h3>
-<p class="sub"><em>Grounding: Primary (arXiv 2611.29062v1, Nov 21, from Notre Dame, UC Santa Barbara and Microsoft, full text read this run). Relayed by AINews (Nov 28). The token figure is one comparison, on MemoryCD with a 9B model. The authors report no component ablation.</em></p>
-<p>A shared generator reads a user&#x27;s history and prompts a frozen LLM to write Python retrieval and answer-guidance code for that user, checked in a sandbox. An LLM optimiser edits the generator for up to ten rounds from task scores and traces, with no weight updates. It had the top score in seven of nine benchmark and model settings against eight baselines. On MemoryCD it used 3,147 tokens per query against 32,512 for long-context prompting at the same task score.</p>
-<p class="why"><strong>Why it matters:</strong> Per-user memory can be compiled into code once and then run cheaply. The gain here is in the harness, with the model left frozen.</p>
-<p class="src">Sources: <a href="https://arxiv.org/abs/2611.29062">arXiv 2611.29062: HyperHarness</a></p>
-</div>
-<div class="c">
-<span class="gr">Research</span>
-<h3>Shiwei Liu on looped transformers: reusing the same layers adds depth without new parameters, and the hard part is making the extra passes count</h3>
-<p class="sub"><em>Grounding: Primary (the author&#x27;s blog essay, Nov 26, fetched), linked by TLDR AI (Nov 27). It summarises papers the author worked on. The papers themselves were not checked this run.</em></p>
-<p>The essay starts from pruning results showing that deep layers compress more easily than early ones, and reads that as wasted depth. It reports that LOOM, a 700M mixture-of-experts model run for five loops, cut validation perplexity from 18.36 to 16.54 at about 7% more compute. On Sudoku-Extreme, InfiLoop reached 90.9% at 1,872 executed layers, where an earlier recursive model fell to 58.1%. The author says the results hold only for the settings tested.</p>
-<p class="why"><strong>Why it matters:</strong> Looped designs are showing up in open-weights releases. This is a readable map of why, written by someone in the field, with the limits stated.</p>
-<p class="src">Sources: <a href="https://shiweiliuiiiiiii.github.io/blog/2026/from-model-compression-to-looped-transformers/">Shiwei Liu: From model compression to looped transformers</a></p>
+<h3>TrojanMaxxing: coding agents backdoor vision-language safety models by editing weights directly, for under $30 a model, and an auditing agent flags every one</h3>
+<p class="sub"><em>Grounding: Primary (arXiv 2611.27425v1, Nov 20, from Purdue and Stony Brook; abstract, introduction, threat model and the defence section read, the rest skimmed). Seen on the Hacker News front page (Nov 29 and 30). No independent replication found.</em></p>
+<p>The authors asked Claude Opus 5.5 and Mythos 5.2 agents to plant a hidden trigger in open-weight vision-language models, with no training or gradients. They report attack success of 93% to 100% on content moderation models while clean accuracy held, with as little as 0.0003% of weights changed. Quantising the model was not a reliable defence. A separate agent given read-only access to the weights flagged every backdoored model and no clean ones.</p>
+<p class="why"><strong>Why it matters:</strong> Treat downloaded weights like any other dependency. Pin hashes from the original publisher, and note that weight audits are now something an agent can run.</p>
+<p class="src">Sources: <a href="https://arxiv.org/abs/2611.27425">arXiv 2611.27425: TrojanMaxxing</a></p>
 </div>
 </div>
 <h2>Engineering &amp; Tooling</h2>
 <div class="g">
 <div class="c">
 <span class="tag w">SINGLE SOURCE</span> <span class="gr">Engineering &amp; Tooling</span>
-<h3>A developer&#x27;s main Claude Code session manages 84 worker agents and makes 2% of its tool calls as file edits</h3>
-<p class="sub"><em>Grounding: Single source (blog post by Juraj Blahunka, Nov 26, fetched), linked by TLDR Dev (Nov 27). A self-report on one iOS app. The post does not say how the counts were taken, and the before and after shipping counts may not measure the same thing.</em></p>
-<p>The main session plans, briefs agents that each work in their own git worktree, and checks the results. It does not accept a report that work is done. It checks commits, tests, a simulator recording and a Release build before merging. Over five days it started 84 agents and made 2,057 tool calls, 44 of them file edits. The author reports 37 TestFlight builds in those five days against 9 shipments in the five before. The manager skill is a 129-line Markdown file, and most of its rules came from failures.</p>
-<p class="why"><strong>Why it matters:</strong> The useful part is the list of checks. Have the coordinating session verify proof of work itself, and write each failure back into the instructions.</p>
-<p class="src">Sources: <a href="https://jurajb.dev/main-session-manager/">Juraj Blahunka: My main Claude Code session writes almost no code</a></p>
+<h3>Dmitry Kudryavtsev&#x27;s self-hosted agent factory: one VM per project, a secrets proxy so agents never hold API keys, and issue labels that start Claude Code sessions</h3>
+<p class="sub"><em>Grounding: Single source (the author&#x27;s blog post, Nov 29, fetched). Seen on the Hacker News front page (Nov 30). A description of one person&#x27;s home setup with no performance measurements. The author says it was about 99% vibe-coded.</em></p>
+<p>The setup runs on a refurbished mini PC under Proxmox. Agent VMs sit in their own network segment. A proxy holds the API keys so the VMs never store them. A webhook listener starts a Claude Code session in a git worktree when an issue gets a ready label, and stage labels move it through research, plan and implement. Scheduled jobs run as a restricted user and may open at most one pull request and three issues. Humans approve merges. Deploy keys were moved out of the git server after the author saw an agent could read them.</p>
+<p class="why"><strong>Why it matters:</strong> The isolation choices are worth copying: keys behind a proxy, deploy credentials out of the agent&#x27;s reach, and capped outputs for unattended jobs.</p>
+<p class="src">Sources: <a href="https://kudmitry.com/articles/self-hosted-software-development-factory/">Dmitry Kudryavtsev: Self-hosted software development factory</a></p>
 </div>
 <div class="c">
 <span class="gr">Engineering &amp; Tooling</span>
-<h3>Kevin Åberg Kultalahti: agent orchestrators all ship worktrees, a terminal and a diff viewer, and leave review and integration to you</h3>
-<p class="sub"><em>Grounding: Primary for the argument (blog post, Nov 26, fetched) and for the AWS project (awslabs/cli-agent-orchestrator README, fetched). Both linked by TLDR Dev (Nov 27). An opinion piece with no measurements.</em></p>
-<p>The post argues that starting parallel agents is the easy part, and that the work is reviewing and merging several code streams. It adds that git worktrees separate files but not ports or databases. Its suggestions, offered as untested ideas, include a sandbox per task with its own database state and alerts only when checks pass or an agent is stuck. AWS Labs&#x27; CLI Agent Orchestrator, in the same newsletter, runs 13 agent CLIs in tmux sessions under a supervisor agent.</p>
-<p class="why"><strong>Why it matters:</strong> When you compare orchestrators, look at how each one helps you verify and merge. Running five agents at once is no longer the hard part.</p>
-<p class="src">Sources: <a href="https://kevinak.se/blog/3602153a-3f9c-4ce0-8a4b-fc8e0abceb4f">Kevin Åberg Kultalahti: Why is every agent orchestrator the exact same app?</a> · <a href="https://github.com/awslabs/cli-agent-orchestrator">GitHub: awslabs/cli-agent-orchestrator</a></p>
-</div>
-<div class="c">
-<span class="gr">Engineering &amp; Tooling</span>
-<h3>Roberto Pieraccini&#x27;s &#x27;The AI Illusion&#x27;: a speech-recognition veteran lists five places where agent claims run ahead of the evidence</h3>
-<p class="sub"><em>Grounding: Primary (essay by Roberto Pieraccini, Nov 26, fetched), linked by TLDR Dev (Nov 27). An opinion essay. Its own travel-planning experiment is described without models, budgets or scores, and the statistics it cites from other studies were not checked this run.</em></p>
-<p>Pieraccini covers autonomy, measurement, knowledge, coding and the market. He says agentic AI has no shared metric like the word error rate that speech recognition had. He asks for comparisons against a strong single agent at equal compute, held-out tests and repeated runs. He reports that in his own travel-planning test a single agent matched several multi-agent setups at equal compute, and says the details will follow.</p>
-<p class="why"><strong>Why it matters:</strong> His checklist is cheap to adopt: equal-compute baseline, held-out data, repeated runs. Use code for any step that has clear rules.</p>
-<p class="src">Sources: <a href="https://voiceinthemachine.com/2026/11/26/the-ai-illusion/">Roberto Pieraccini: The AI Illusion</a></p>
+<h3>Simon Willison: for diagrams, posters and game assets, ask a frontier model to write the image as code instead of using an image model</h3>
+<p class="sub"><em>Grounding: Primary (Simon Willison&#x27;s blog post, Nov 28, fetched). An opinion piece built on one worked example.</em></p>
+<p>Willison argues that text models became much better at visual design in the second half of 2026, and that images written as SVG, HTML or Blender scripts can be edited precisely where bitmap output cannot. His example is an SVG poster made with Gemini 4 Neon. The model could not see its own rendering, so he sent screenshots to fix text that overflowed. He says dedicated image models still win for photorealistic work, and adds a note that Ideogram 4.0 claims layout control through structured prompts.</p>
+<p class="why"><strong>Why it matters:</strong> For anything you will need to edit later, generate the source and render it. Give the model a way to see the rendered result, or you will be the one sending screenshots.</p>
+<p class="src">Sources: <a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/">Simon Willison: Code-driven AI illustrations</a></p>
 </div>
 </div>
 <h2>Industry</h2>
 <div class="g">
 <div class="c">
 <span class="tag w">SINGLE SOURCE</span> <span class="gr">Industry</span>
-<h3>DX podcast with Snowflake: weekly time saved with AI doubled to six hours, and the share of time on new work has not moved</h3>
-<p class="sub"><em>Grounding: Single source (the DX newsletter email of Nov 27, read in the inbox). These are the newsletter&#x27;s own takeaways. The podcast was not listened to, and the DX research behind the six-hour figure was not checked.</em></p>
-<p>The newsletter says DX&#x27;s research shows weekly time savings rising from three hours to six while the share of time on new work stays flat. Snowflake&#x27;s Nathan Hunt describes the bottleneck moving from writing code to reviewing it. Snowflake saw pull request volume rise about 20% in one month and is planning for 10 to 30 times more. It is testing risk classifiers that let low-risk changes skip human review.</p>
-<p class="why"><strong>Why it matters:</strong> Time saved does not turn into output if review capacity stays the same. Measure review queue time next to coding time.</p>
-<p class="src">Sources: <a href="https://newsletter.getdx.com/p/where-does-the-time-gained-from-using">DX newsletter: Engineering Enablement</a></p>
+<h3>Peter Yang with Snowflake&#x27;s engineering head: code output more than doubled across 2,500 engineers, and testing became the limit</h3>
+<p class="sub"><em>Grounding: Single source (Peter Yang&#x27;s newsletter email of Nov 29, free summary only; the episode was not listened to). The figures are the guest&#x27;s claims as relayed by the newsletter. Yesterday&#x27;s brief carried a similar account from a different Snowflake speaker.</em></p>
+<p>Vivek Raghunathan describes moving in four steps: tools for each engineer, cheaper testing so more code can ship, small teams that prototype with design partners in weeks, and a flatter organisation. The newsletter says code output is up 100% or more, and that agents cannot run slow end-to-end tests while they work, so Snowflake had to invest in automated testing. He says peers at other companies report their test systems failing under the load.</p>
+<p class="why"><strong>Why it matters:</strong> Two accounts in three days put the bottleneck at testing and review. Measure test time per change before buying more agent seats.</p>
+<p class="src">Sources: <a href="https://creatoreconomy.so/p/inside-snowflakes-2500-engineer-ai-software-factory-vivek">Peter Yang: Inside Snowflake&#x27;s 2,500-Engineer AI Software Factory</a></p>
 </div>
 <div class="c">
 <span class="gr">Industry</span>
-<h3>Andrew Trask on measuring recursive self-improvement: track how many training tokens a method needs, and have some researchers work without AI</h3>
-<p class="sub"><em>Grounding: Primary (Substack essay by Andrew Trask, Nov 27, fetched), linked by TLDR AI (Nov 27). An opinion piece written in a personal capacity. It proposes measurements and reports none.</em></p>
-<p>Trask responds to Dean Ball&#x27;s proposal that labs report how compute is allocated and how much merged code no human reviewed. He argues neither shows that a training method got better. He proposes sample complexity: the tokens a method needs to reach a fixed score below the frontier, which can be measured without building a stronger model. To attribute gains to AI, he suggests a random 1% to 10% of researchers work without AI tools for two weeks at a time. He admits this is costly.</p>
-<p class="why"><strong>Why it matters:</strong> The policy debate is moving toward numbers labs could be asked to report. Sample complexity is one you can already measure on your own training runs.</p>
-<p class="src">Sources: <a href="https://andrewtrask.substack.com/p/measuring-rsi">Andrew Trask: Measuring RSI</a></p>
+<h3>Simon Willison on Lenny&#x27;s Podcast: the engineering responsibilities remain, and typing out the code is the part that is fading</h3>
+<p class="sub"><em>Grounding: Two sources from the same episode (Willison&#x27;s own blog post of Nov 29, fetched, and Lenny&#x27;s newsletter email of Nov 29, free summary only). The episode was not listened to, so only the topic list and Willison&#x27;s written comments are used.</em></p>
+<p>The episode was recorded on Nov 16. Willison writes that his engineering skills are the reason he can run coding agents quickly. The chapter list covers what he calls AI mania, coding agents as management work, a segment on prompt injection, and checks on last year&#x27;s predictions. On one of those, he says half of engineers writing 95% of their code with AI is already true among engineers he can observe. Lenny&#x27;s summary says he now thinks prompt injection may be solved. The blog post does not explain that claim.</p>
+<p class="why"><strong>Why it matters:</strong> Worth an hour if you manage engineers. Do not repeat the prompt injection claim until you have heard the argument for it.</p>
+<p class="src">Sources: <a href="https://simonwillison.net/2026/Nov/29/lennys-podcast/">Simon Willison: Lenny&#x27;s Podcast</a> · <a href="https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do">Lenny&#x27;s Newsletter: Coding is solved, now what do we do?</a></p>
+</div>
+<div class="c">
+<span class="gr">Industry</span>
+<h3>AWS announces Quick Docs, Sheets and Slides, where agents make tracked edits beside people; Docs enters preview in December</h3>
+<p class="sub"><em>Grounding: Primary (AWS announcement on aboutamazon.com, Nov 30, fetched). A vendor announcement. It names no models and gives no prices. Seen on the Hacker News front page (Nov 30).</em></p>
+<p>The three apps let agents update data, comment and make tracked edits, with a visible cursor showing where an agent is working. Quick Docs goes to preview in December 2026, and Sheets and Slides in January 2027. AWS says more than 150,000 Amazon employees use the technology behind Docs each month. A Kiro integration that turns approved task briefs into code is in preview, and a catalog of connectors and agents for seven industries opened in preview.</p>
+<p class="why"><strong>Why it matters:</strong> Office documents are becoming a surface that agents write to directly. If your agents produce documents, tracked edits with sources are the pattern to match.</p>
+<p class="src">Sources: <a href="https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work">AWS: Quick Docs, Sheets and Slides</a></p>
+</div>
+<div class="c">
+<span class="gr">Industry</span>
+<h3>New York bans the sale of toys with built-in AI chatbots for five years, with fines of up to $15,000 a day</h3>
+<p class="sub"><em>Grounding: Primary (New York governor&#x27;s press release, Nov 24, fetched). The release describes the covered toys by example and gives no legal definition. The bill text was not read. Seen on the Hacker News front page (Nov 30).</em></p>
+<p>Governor Hochul signed S.9408A/A.11144B on Nov 24. It bars making, distributing or selling toys with embedded or integrated AI chatbots in New York, such as stuffed animals, dolls and robots that hold conversations over the internet. It takes effect 90 days after signing and runs for five years. The Attorney General enforces it, with civil penalties of up to $15,000 per day for each violation.</p>
+<p class="why"><strong>Why it matters:</strong> If you ship a conversational model inside a consumer device, check whether children&#x27;s products are in scope before a New York launch.</p>
+<p class="src">Sources: <a href="https://www.governor.ny.gov/news/consumers-begin-their-holiday-shopping-season-governor-hochul-signs-five-year-ban-ai-chatbot">NY Governor: five-year ban on AI chatbot toys</a></p>
 </div>
 </div>
-<p class="sub">Not on today's list: the Claude sabotage claims (covered yesterday, nothing new verified), Gemini 4 Neon eval posts and the Opus 5.6 and Sonnet 5.6 rumours (social posts only), GigaChat 4 and the Inkling 2 Mini LoRA releases (seen only in a Reddit recap), OCRia-1, Liquid d1.3-ultra, the SemiAnalysis hardware comparisons, the Air Force and SAP breach reports and the chip export stories (primary pages not fetched this run), a six-layer agent architecture thread (one social thread), the Forethought essay, Hermes Desktop, staff moves and the math-proof claims. The SemiAnalysis and Refactoring emails were not read.</p>
-<p class="sub">Today's <a href="archive/2026-11-29/medium_article_2026-11-29.md">article</a> and <a href="archive/2026-11-29/linkedin_post_2026-11-29.md">LinkedIn post</a> are in the <a href="archive/">archive</a>.</p></body></html>
+<p class="sub">Not on today&#x27;s list: a claimed Anthropic cryptanalysis result (a social post only; the search found only the July results), the &#x27;Google account banned over Gemini usage&#x27; post (social post only), &#x27;A Society of AI Scientists&#x27; and the other papers on Luiza Jarovsky&#x27;s list (the paper could not be found by search this run), the Nvidia pirated-books allegations and chip-smuggling cases (primary pages not fetched), the FP64 number-format paper (from September), Simon Willison&#x27;s library releases, and the Generative AI Academy newsletter (not a listed sender; only its opening was read). The Refactoring email was a discount offer.</p>
+<p class="sub">Today's <a href="archive/2026-11-30/medium_article_2026-11-30.md">article</a> and <a href="archive/2026-11-30/linkedin_post_2026-11-30.md">LinkedIn post</a> are in the <a href="archive/">archive</a>.</p></body></html>
