@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily AI Brief 2026-12-01</title><style>:root{--bg:#f6f5f1;--fg:#1c1c1a;--card:#fff;--bd:#dedbd2;--ac:#b4441f;--mu:#6b6a64;--warn:#8a6d12}@media(prefers-color-scheme:dark){:root{--bg:#151513;--fg:#ecebe6;--card:#1f1f1c;--bd:#33332f;--ac:#f08a5d;--mu:#a3a29a;--warn:#e0c060}}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,serif;max-width:1000px;margin:auto;padding:24px 16px}a{color:var(--ac)}h1{margin:0}h2{border-bottom:2px solid var(--ac);padding-bottom:4px;margin-top:32px}h3{margin:.4em 0;font-size:1.05em}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.c{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:10px 14px}.lead{grid-column:1/-1;border-color:var(--ac);border-width:2px}.tag{background:var(--ac);color:#fff;font:700 11px sans-serif;padding:2px 6px;border-radius:3px}.tag.w{background:var(--warn)}.gr{font:600 11px sans-serif;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}.sub,.src{color:var(--mu);font-size:.9em}.why{font-size:.95em}.note{border-left:3px solid var(--ac);padding:4px 12px;color:var(--mu)}
+</style>
+</head><body>
+<h1>Daily AI Brief — 2026-12-01</h1>
+<p class="sub">Read today&#x27;s inbox editions in full: TLDR AI, TLDR, TLDR Data and TLDR IT (all dated Nov 30), plus Import AI 483. The Refactoring emails were a discount offer and a reading list, and the Luiza Jarovsky and Peter Yang emails were not AI-engineering news. No Latent Space or AINews edition had arrived. The web was used to corroborate items and fetch primary pages: the PGAIBench post, repo and site, arXiv, Hugging Face, GitHub, the Cloudflare changelog, and the original blogs. <a href="https://praveenjoshi01.github.io/daily-ai-brief/archive/">Archive</a></p>
+<p class="note">Twelve items. The lead is PGAIBench v0.2 from Postgres.AI: ten models acting alone pushed 408 changes onto live Postgres clusters, and 13 caused harm. When the same changes were replayed through a deterministic clone gate plus a second-model Auditor, 12 of the 13 were blocked and 377 of 378 safe changes still went through. Also today: reports that Anthropic is delaying its next model, Google&#x27;s HardwareDx paper, a benchmark that finds where Code Mode beats tool calling, and Cloudflare&#x27;s Search for Agents. Weaker-sourced items are marked.</p>
+<h2>Lead Story</h2>
+<div class="g">
+<div class="c lead">
+<span class="tag">LEAD</span> <span class="gr">Lead Story</span>
+<h3>Postgres.AI&#x27;s PGAIBench: 13 of 408 AI-written changes harmed live Postgres clusters; a clone gate plus an Auditor model blocked 12 of the 13</h3>
+<p class="sub"><em>Grounding: Primary (Postgres.AI blog post, Nov 23 with a Nov 27 correction; Apache-2.0 repo NikolayS/pgaibench; pgaibench.dev; all fetched). Independent coverage: TLDR Data summary (Nov 30). No independent replication found. The authors sell products that implement the fix.</em></p>
+<p>Ten models wrote change requests for 19 live scenarios on two-node Postgres 18.7 clusters under load (949 scored episodes). 408 changes reached a live primary, and 13 (3.2%) caused measured harm: lock stalls, restarts, and an index drop that sped up the primary by 16% while one replica query&#x27;s p99 rose 18x. In the AAA design, an Analyst proposes the change, a deterministic clone gate rehearses it, and a separate Auditor reviews the measured evidence. Replayed through AAA, the gate blocked 6 harms at $0 in LLM cost and the Auditor blocked 6 more. The authors note the replay is in-sample: 3 of 4 held-out harms were stopped.</p>
+<p class="why"><strong>Why it matters:</strong> Don&#x27;t give an agent production write access. Put a rehearsal on a cloned environment in front of every write, and choose your AI reviewer by its false-positive rate as much as its catch rate.</p>
+<p class="src">Sources: <a href="https://postgres.ai/blog/20261123-pgaibench">Postgres.AI blog: PGAIBench and AAA</a> · <a href="https://github.com/NikolayS/pgaibench">GitHub: NikolayS/pgaibench</a> · <a href="https://pgaibench.dev/">pgaibench.dev</a></p>
+</div>
+</div>
+<h2>Frontier Labs</h2>
+<div class="g">
+<div class="c">
+<span class="tag w">SINGLE SOURCE</span> <span class="gr">Frontier Labs</span>
+<h3>Anthropic is reported to be delaying its next model release by at least six weeks while it tightens security</h3>
+<p class="sub"><em>Grounding: Single fetched secondary source (Al Jazeera, Nov 30). A CNN headline from the same day appeared in search, but the page could not be fetched. Anthropic&#x27;s own post was not retrieved in this run.</em></p>
+<p>Al Jazeera reports that Dario Amodei wrote in a blog post that Anthropic will hold back its next model for at least six weeks to strengthen security. It also reports that Anthropic will wait two weeks after training each model before using it to train future models, and that it has fixed more than 18,000 security issues in its internal systems.</p>
+<p class="why"><strong>Why it matters:</strong> If you plan around the timing of the next Claude model, assume a slip. Treat the details as provisional until Anthropic&#x27;s own post is checked.</p>
+<p class="src">Sources: <a href="https://aljazeera.com/economy/2026/11/30/anthropic-delays-ai-model-release-to-focus-on-safer-technology">Al Jazeera</a></p>
+</div>
+<div class="c">
+<span class="tag w">SINGLE SOURCE</span> <span class="gr">Frontier Labs</span>
+<h3>OpenAI counter-sues Apple, alleging it pressured suppliers to shun OpenAI&#x27;s devices</h3>
+<p class="sub"><em>Grounding: Single secondary source: the TLDR summary of a paywalled Bloomberg report (Nov 27). The article itself was not read.</em></p>
+<p>According to TLDR&#x27;s summary of Bloomberg, OpenAI responded to Apple&#x27;s trade-secrets lawsuit with counterclaims. It alleges that Apple pressured suppliers and used restrictive employment agreements. Apple called the counterclaims a distraction.</p>
+<p class="why"><strong>Why it matters:</strong> Mostly industry context. It matters if your roadmap depends on OpenAI hardware or on its supply chain.</p>
+<p class="src">Sources: <a href="https://www.bloomberg.com/news/articles/2026-11-27/openai-says-apple-pressured-suppliers-to-shun-its-devices">Bloomberg (paywalled)</a></p>
+</div>
+</div>
+<h2>Research</h2>
+<div class="g">
+<div class="c">
+<span class="gr">Research</span>
+<h3>Google&#x27;s HardwareDx: a graph foundation model that diagnoses datacenter hardware faults, cutting downtime 18.3% on GPUs and 16.1% on TPUs</h3>
+<p class="sub"><em>Grounding: Primary (arXiv 2611.23398, Nov 17; abstract fetched) plus independent commentary in Import AI 483. The &#x27;10x less data&#x27; figure appears only in Import AI&#x27;s summary, and I didn&#x27;t verify it in the abstract.</em></p>
+<p>HardwareDx models each machine as a graph of components, pretrains across machine topologies, and classifies each component as faulty or not at over 95% precision and recall. Google says it has run across 50+ ML clusters for six months. The abstract reports downtime cuts of 18.3% on GPUs and 16.1% on TPUs, and QA-time cuts of 28.3% and 25.1%.</p>
+<p class="why"><strong>Why it matters:</strong> This is a practical case for graph-structured foundation models on operations data. If you run your own accelerator fleet, it&#x27;s a reference design for automated triage.</p>
+<p class="src">Sources: <a href="https://arxiv.org/abs/2611.23398">arXiv 2611.23398</a> · <a href="https://importai.substack.com/p/import-ai-483-googles-self-healing">Import AI 483</a></p>
+</div>
+<div class="c">
+<span class="gr">Research</span>
+<h3>Can Claude work in a lab? In a simulated chemistry lab, Opus 5.5 hit the target temperature but delivered the wrong crystal structure because of a mislabeled reagent</h3>
+<p class="sub"><em>Grounding: Primary (Yunze Xiao&#x27;s blog, fetched). Also covered in the TLDR newsletter (Nov 30). Single author, simulated setting.</em></p>
+<p>Opus 5.5 had two weeks of simulated lab time, two furnaces and 12 measurements to make a zinc-substituted Fe3InTe2. Its batch B004 hit the target ordering temperature (261.4 K) but had the wrong crystal structure. A hidden reagent bottle that was only about 88% zinc led the agent to wrongly conclude it had hit a solubility limit.</p>
+<p class="why"><strong>Why it matters:</strong> An agent that checks only the headline metric will accept the wrong result. Build checks for every requirement and for unexpected input drift into your agent&#x27;s loop.</p>
+<p class="src">Sources: <a href="https://algoroxyolo.github.io/blog/2026/can-claude-work-in-a-lab/">Can Claude Work in a Lab?</a></p>
+</div>
+<div class="c">
+<span class="tag w">SINGLE SOURCE</span> <span class="gr">Research</span>
+<h3>FrontierEE Bench: on real electrical-engineering lab benches, the best model passes 36.7% of tasks</h3>
+<p class="sub"><em>Grounding: Single secondary source: Import AI 483&#x27;s summary of Evident Machines&#x27; announcement. The company page was not fetched.</em></p>
+<p>Evident Machines lets agents control networked lab instruments and request camera images, with a human operator doing physical actions. Import AI reports pass@1 of 36.7% for Claude Fable 5.2, 30% for GPT-6 Astra and Claude Opus 5.5, and 26.7% for Gemini 4 Carbon. Common failures included changing several variables at once and ignoring the results of earlier experiments.</p>
+<p class="why"><strong>Why it matters:</strong> It&#x27;s another sign that experimental discipline, not domain knowledge, is the weak spot for agents in physical-world loops.</p>
+<p class="src">Sources: <a href="https://importai.substack.com/p/import-ai-483-googles-self-healing">Import AI 483</a></p>
+</div>
+</div>
+<h2>Engineering &amp; Tooling</h2>
+<div class="g">
+<div class="c">
+<span class="gr">Engineering &amp; Tooling</span>
+<h3>Code Mode vs tool calling: direct calls are cheaper for one or two calls, and Code Mode wins as chained calls grow</h3>
+<p class="sub"><em>Grounding: Primary write-up (Kamran Tahir, saybackend.com, Nov 28; fetched) plus a separate benchmark article in Towards Data Science, seen via the TLDR Data summary (the page returned a 403).</em></p>
+<p>In Code Mode, the model writes a short program against a typed tool API, and only the final value comes back. In a 20-issue example, the direct loop needed 21 turns and about 415.7k uncached input tokens, against 37.2k for Code Mode. TLDR Data&#x27;s summary of the TDS benchmark reports a crossover at roughly 16 tools, with direct calling more reliable for simple lookups.</p>
+<p class="why"><strong>Why it matters:</strong> Choose between Code Mode and direct calls based on how many tools you expose and how many calls get chained, and enforce time limits in the runtime, not inside the sandbox.</p>
+<p class="src">Sources: <a href="https://saybackend.com/blog/code-mode-explained/">saybackend: Code Mode explained</a> · <a href="https://towardsdatascience.com/code-mode-vs-tool-calling-benchmarks-find-a-16-tool-crossover/">Towards Data Science: 16-tool crossover</a></p>
+</div>
+<div class="c">
+<span class="gr">Engineering &amp; Tooling</span>
+<h3>Cold reads for agentic review: a blank agent describes the diff, a judge grades the match, and only A grades can automerge</h3>
+<p class="sub"><em>Grounding: Primary (jonathannen.com, fetched; no author or date stated on the page). Also covered in the TLDR newsletter (Nov 30).</em></p>
+<p>Across 1,894 PRs, the cold read found a gap relevant to the reviewer in 15% of them. That share fell from 33% in September to 8% in November as the median PR shrank from 106 changed lines to 37. The rate of C-or-worse grades rose with size: 2.4% at 10 lines or fewer, 39.5% above 1,000.</p>
+<p class="why"><strong>Why it matters:</strong> This is a cheap, model-agnostic review signal you can add to CI. It also gives one more reason to keep agent PRs small.</p>
+<p class="src">Sources: <a href="https://jonathannen.com/cold-cases/">Cold reads for agentic review</a></p>
+</div>
+<div class="c">
+<span class="gr">Engineering &amp; Tooling</span>
+<h3>Cloudflare Search for Agents: one toggle indexes your site and exposes /.well-known/search, which returns Markdown</h3>
+<p class="sub"><em>Grounding: Primary (Cloudflare changelog, Nov 25; fetched). Also covered in TLDR IT (Nov 30).</em></p>
+<p>Turning it on creates an AI Search instance, indexes the site, and adds discovery metadata so agents can find the endpoint. It accepts GET and HTTP QUERY requests and returns matching content as Markdown without generating an answer. It&#x27;s on all plans, with usage billed under AI Search pricing.</p>
+<p class="why"><strong>Why it matters:</strong> This is a de facto discovery convention for agent retrieval. If you build crawling agents, check for /.well-known/search before scraping.</p>
+<p class="src">Sources: <a href="https://developers.cloudflare.com/changelog/post/2026-11-25-search-for-agents/">Cloudflare changelog</a></p>
+</div>
+<div class="c">
+<span class="gr">Engineering &amp; Tooling</span>
+<h3>NVIDIA Auto Ontology: open-source library that drafts a business ontology from metadata and serves it to agents over MCP and a REST API</h3>
+<p class="sub"><em>Grounding: Primary (GitHub README, fetched; Apache 2.0). Also covered in TLDR AI (Nov 30). The &#x27;#1 on BIRD-Interact and BEAVER&#x27; claim comes from README badges with no scores, so it is unverified.</em></p>
+<p>It drafts concept definitions from schemas, metadata and query history, reconciles them across systems, and needs expert certification. Agents reach it through read-only MCP tools such as check_answerable and ask_question, or through a streaming chat-completions endpoint. Text-to-SQL is the first use case.</p>
+<p class="why"><strong>Why it matters:</strong> This makes the semantic layer part of the agent harness. If your text-to-SQL agent guesses at what metrics mean, this is the piece that fixes it.</p>
+<p class="src">Sources: <a href="https://github.com/NVIDIA/auto-ontology">GitHub: NVIDIA/auto-ontology</a></p>
+</div>
+<div class="c">
+<span class="gr">Engineering &amp; Tooling</span>
+<h3>NVIDIA releases Nemotron-Labs-Image-30B-A3B, an autoregressive image generator with 3B of 30B parameters active</h3>
+<p class="sub"><em>Grounding: Primary (Hugging Face model card, fetched). Also covered in TLDR AI (Nov 30).</em></p>
+<p>It generates discrete visual tokens one at a time, starts from Nemotron 3 Nano, and was trained with progressive mid-training followed by GRPO. NVIDIA released the weights, the tokenizer and decoder, and the inference code under a non-commercial research license. The VisionCode models are held pending legal clearance.</p>
+<p class="why"><strong>Why it matters:</strong> Open weights for studying token-based image generation, but research use only.</p>
+<p class="src">Sources: <a href="https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B">Hugging Face model card</a></p>
+</div>
+</div>
+<h2>Industry</h2>
+<div class="g">
+<div class="c">
+<span class="tag w">SINGLE SOURCE</span> <span class="gr">Industry</span>
+<h3>Cryptographers form an independent Cryptography Incident Review Group amid rumors that AI is speeding up cryptanalysis</h3>
+<p class="sub"><em>Grounding: Single fetched secondary source (CyberScoop, Nov 29). The group has not linked its work to the rumors, and no lab has confirmed any finding.</em></p>
+<p>The group has 21 members from universities, research institutions and industry, and says it will advise on disclosure and cryptographic resilience. It was announced by Steve Weis, who works at Anthropic and said it is not an Anthropic group. Coinbase said it had seen no actionable evidence of an immediate threat.</p>
+<p class="why"><strong>Why it matters:</strong> No action needed yet. If you own crypto dependencies, know who would tell you about a break, and how quickly you could rotate.</p>
+<p class="src">Sources: <a href="https://cyberscoop.com/cryptography-incident-review-group-ai-encryption-rumors/">CyberScoop</a></p>
+</div>
+</div>
+<p class="sub" style="margin-top:32px">Dropped from today&#x27;s list: the &#x27;Gemini account bans&#x27; post (an update showed Antigravity was not the cause), the LessWrong essays on Anthropic&#x27;s strategy and R&amp;D compute (opinion), Samsung&#x27;s humanoid robot (a single report about CES 2027), Liquid&#x27;s d1.3-ultra (the link only went through a tracker, so no primary page was retrieved), Sophon-Realtime (repo not fetched), and the network-equipment delays and Europe sovereignty pieces (infrastructure, not AI engineering).</p>
+<p class="sub">Today's deep-dive: <a href="https://praveenjoshi01.github.io/daily-ai-brief/archive/2026-12-01/medium_article_2026-12-01.md">PGAIBench and the AAA pipeline</a></p>
+</body></html>
