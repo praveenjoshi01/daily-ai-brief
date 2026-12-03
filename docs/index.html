@@ -1,122 +1,114 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily AI Brief 2026-12-02</title><style>:root{--bg:#f6f5f1;--fg:#1c1c1a;--card:#fff;--bd:#dedbd2;--ac:#b4441f;--mu:#6b6a64;--warn:#8a6d12}@media(prefers-color-scheme:dark){:root{--bg:#151513;--fg:#ecebe6;--card:#1f1f1c;--bd:#33332f;--ac:#f08a5d;--mu:#a3a29a;--warn:#e0c060}}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily AI Brief 2026-12-03</title><style>:root{--bg:#f6f5f1;--fg:#1c1c1a;--card:#fff;--bd:#dedbd2;--ac:#b4441f;--mu:#6b6a64;--warn:#8a6d12}@media(prefers-color-scheme:dark){:root{--bg:#151513;--fg:#ecebe6;--card:#1f1f1c;--bd:#33332f;--ac:#f08a5d;--mu:#a3a29a;--warn:#e0c060}}
 body{background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,serif;max-width:1000px;margin:auto;padding:24px 16px}a{color:var(--ac)}h1{margin:0}h2{border-bottom:2px solid var(--ac);padding-bottom:4px;margin-top:32px}h3{margin:.4em 0;font-size:1.05em}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.c{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:10px 14px}.lead{grid-column:1/-1;border-color:var(--ac);border-width:2px}.tag{background:var(--ac);color:#fff;font:700 11px sans-serif;padding:2px 6px;border-radius:3px}.tag.w{background:var(--warn)}.gr{font:600 11px sans-serif;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}.sub,.src{color:var(--mu);font-size:.9em}.why{font-size:.95em}.note{border-left:3px solid var(--ac);padding:4px 12px;color:var(--mu)}
 </style>
 </head><body>
-<h1>Daily AI Brief — 2026-12-02</h1>
-<p class="sub">Read today&#x27;s inbox editions in full: TLDR AI, TLDR Dev and TLDR Founders (all dated Dec 1) and AINews from Latent Space (Dec 1, received just after midnight UTC). The other emails (Lenny&#x27;s Newsletter, Aakash Gupta on Hims &amp; Hers evals, and TLDR&#x27;s security, crypto, tech, design and marketing editions) were skimmed and were not AI-engineering news for today&#x27;s list. The web was used to corroborate items and fetch primary pages: the GitHub blog and changelog, InfoWorld, About Amazon (Project C2 and Ergo), Dario Amodei&#x27;s essay, Mistral, Google, Slack, Airbnb Engineering and the weights-as-code preprint page. <a href="https://praveenjoshi01.github.io/daily-ai-brief/archive/">Archive</a></p>
-<p class="note">Twelve items. The lead is GitHub&#x27;s write-up of how Copilot code review now works: several cheaper reviewers on different models, merged by a vote or by an aggregator agent. With $3 to spend per pull request, a mixed-model panel found 66.2% of critical bugs on GitHub&#x27;s internal benchmark, against 61.3% for the same money spent on one model family. Also today: Amazon&#x27;s open-weights Ergo, Anthropic&#x27;s pacing commitments, AWS&#x27;s Project C2 bug finder, and Airbnb&#x27;s eval speed-up. Weaker-sourced items are marked.</p>
+<h1>Daily AI Brief — 2026-12-03</h1>
+<p class="sub">Read today&#x27;s inbox editions in full: TLDR AI, TLDR Dev and TLDR (all dated Dec 2), AINews from Latent Space (received Dec 3, 06:04 UTC) and DX&#x27;s Engineering Enablement (Dec 2). Seen by subject line only and not opened: AlphaSignal, Refactoring, Luiza&#x27;s Newsletter, Aakash Gupta, the Interconnects podcast, the alphaXiv digest and TLDR&#x27;s other editions. The web was used to fetch primary pages: the Freehand paper (arXiv 2612.02442; main text and parts of Appendices B, C and G read, the rest of the appendices not read) and its GitHub README, MLQ.ai, Stripe&#x27;s eval post and the stripe/forge repo, the agent-teams post, Evil Martians, NVIDIA&#x27;s newsroom, Astral and GitHub Next. <a href="https://praveenjoshi01.github.io/daily-ai-brief/archive/">Archive</a></p>
+<p class="note">Eleven items. The lead is Freehand, a Microsoft Research preprint (Dec 1) arguing that agent harnesses now decide too much for frontier models. With a prompt of about 200 words, one bash tool, a history file the model can edit and a per-turn cost meter, it scored 5.1 points higher on average than Codex, Claude Code and Gemini CLI on their own models, at 49% lower cost per task. With lower-tier models the first-party harnesses won. Also today: Stripe&#x27;s integration evals, a parallel agent-teams study, NVIDIA&#x27;s Nemotron 4 preview, and the NSA&#x27;s post-quantum advisory. Weaker-sourced items are marked.</p>
 <h2>Lead Story</h2>
 <div class="g">
 <div class="c lead">
 <span class="tag">LEAD</span> <span class="gr">Lead Story</span>
-<h3>GitHub&#x27;s Copilot code review now uses a panel of reviewers: at $3 per pull request, mixing models found 66.2% of critical bugs against 61.3% for a single model family</h3>
-<p class="sub"><em>Grounding: Primary (GitHub blog engineering post, Nov 30, by Alejandro Carderera de Diego and Timothée Defoin; GitHub changelog, Oct 28; both fetched). Independent coverage: InfoWorld (Oct 30) and the TLDR AI summary (Dec 1). All metrics are self-reported; ReviewBench is GitHub&#x27;s internal benchmark.</em></p>
-<p>Every tier runs the same prompt and tools; the tiers differ in how many reviewers run, which models they use and how findings are merged. Lite runs 4 GPT-5.6 Luna reviewers merged by vote. Balanced runs 3 GPT-6.1 Sol reviewers merged by an aggregator agent. Max mixes 8 reviewers from three model lines (GPT-6.1 Sol, Claude Opus 5.5 and GPT-6 Astra). Online, median recall rose from 57% (Lite) to 61% (Balanced) to 67% (Max), while median cost rose from $0.19 to $1.18 to $7.90 per review.</p>
-<p class="why"><strong>Why it matters:</strong> If you build an AI reviewer or any LLM checker, spend the budget on several decorrelated runs and a good merge step before paying for the strongest single model.</p>
-<p class="src">Sources: <a href="https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/">GitHub blog: More agents, fewer blind spots</a> · <a href="https://github.blog/changelog/2026-10-28-copilot-code-review-merge-with-confidence-with-max-and-approvals">GitHub changelog: Max and approvals</a> · <a href="https://www.infoworld.com/article/4242710/github-bets-on-multi-agent-software-development-with-copilot-overhaul.html">InfoWorld</a></p>
+<h3>Freehand: a 200-word prompt and one bash tool beat Codex, Claude Code and Gemini CLI on their own frontier models, by 5.1 points at 49% lower cost</h3>
+<p class="sub"><em>Grounding: Primary (arXiv 2612.02442v1, Dec 1, by Zezi Zeng, Yuke Zhao and colleagues at Microsoft Research and three universities; the GitHub README; both fetched). Independent coverage: MLQ.ai (Dec 2, fetched) and the AINews summary. All results are the authors&#x27; own runs; MLQ.ai notes no independent replication yet.</em></p>
+<p>Freehand gives the model a short description of the runtime, a single bash tool whose timeout the model sets per command, its conversation history as an editable JSON file, and a one-line footer after each turn showing context size, tokens, cost and elapsed time. Across 11 model and benchmark settings it scored highest and cost least in every one, averaging $3.73 per task against $7.34 for first-party harnesses. On Terminal-Bench 4 with lower-tier models the result reversed: Claude Code scored 41.6% against Freehand&#x27;s 34.9% with Claude Sonnet 5.5.</p>
+<p class="why"><strong>Why it matters:</strong> How much scaffolding helps depends on the model tier. If you run frontier models, test your agent with fewer rules and tools before adding more. If you run smaller models, keep them.</p>
+<p class="src">Sources: <a href="https://arxiv.org/abs/2612.02442">arXiv: Freehand</a> · <a href="https://github.com/microsoft/FreeHand">GitHub: microsoft/FreeHand</a> · <a href="https://mlq.ai/news/microsofts-minimalist-freehand-harness-beats-claude-code-and-codex-at-49-lower-cost/">MLQ.ai</a></p>
 </div>
 </div>
 <h2>Frontier Labs</h2>
 <div class="g">
 <div class="c">
 <span class="gr">Frontier Labs</span>
-<h3>Amazon releases Ergo, an open-weights 1.1T-parameter MoE for coding agents, scoring 74.2% on DeepSWE</h3>
-<p class="sub"><em>Grounding: Primary (About Amazon announcement page, Dec 1; fetched in part, because the page is very large) plus AINews (Dec 1), which cites Artificial Analysis and the Hugging Face license. The parameter counts, pricing and license terms come from AINews, not the part of Amazon&#x27;s page that was read.</em></p>
-<p>Amazon&#x27;s page reports 74.2% on DeepSWE, second to Kimi K3.1 Pro (77.9), and 65.4 on its own held-out AI SWE tasks, ahead of Kimi (58.6) but well behind Claude Opus 5.5 (85.3). AINews reports 1.1T total and 55B active parameters, 1M context, and $1/$3 per million tokens on Bedrock. The license needs a separate deal for model-as-a-service operators above $20M revenue. Artificial Analysis gives Ergo 38 on its Intelligence Index, though AINews also notes it used about 139K output tokens per task against about 11K for GPT-6.1 Terra.</p>
-<p class="why"><strong>Why it matters:</strong> This is a strong US open-weights option for self-hosted coding agents. Check token use per task, not just price per token, before assuming it is cheap.</p>
-<p class="src">Sources: <a href="https://www.aboutamazon.com/amazon-ergo">About Amazon: Ergo</a> · <a href="https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md">Ergo license (Hugging Face)</a></p>
+<h3>NVIDIA previews Nemotron 4, an open model family for long-running agents, with the first model due in early 2027</h3>
+<p class="sub"><em>Grounding: Primary (NVIDIA newsroom, Dec 1; fetched) plus the TLDR AI summary and AINews (Dec 2 and 3).</em></p>
+<p>Nemotron 4 Super is expected in early 2027, with Ultra and Lightning to follow at unstated dates. NVIDIA claims up to 5x higher throughput on coding, math and multilingual benchmarks from a new architecture, and gives no technical detail or license. Baseten, H Company, Mistral, NAVER, Nous Research and Perplexity are contributing data and expertise. Nemotron 3.5 Decision, an 8B open-weights decision model, is planned for mid-December.</p>
+<p class="why"><strong>Why it matters:</strong> Nothing to use yet. It&#x27;s a signal that open models aimed at long agent sessions are coming from the hardware vendor too.</p>
+<p class="src">Sources: <a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries">NVIDIA newsroom</a></p>
 </div>
 <div class="c">
-<span class="gr">Frontier Labs</span>
-<h3>Anthropic moves its next pretraining run from November to January and adds a 14-day wait before using new frontier models for capabilities R&amp;D</h3>
-<p class="sub"><em>Grounding: Primary (Dario Amodei, &#x27;We must pace the frontier, part 2&#x27;, fetched) plus the TLDR AI and TLDR Dev summaries and AINews (Dec 1). This corrects yesterday&#x27;s single-source item, which described a delayed release rather than a delayed pretraining run.</em></p>
-<p>The essay says pretraining was pushed back by at least six weeks, proactively, and could slip further. For 14 days after training a frontier-advancing model, Anthropic will not use it for research to improve future capabilities. It proposes a law with an initial wait of 60 to 90 days, and says more than 100 more staff are moving to safety and security work and that over 18,000 internal security issues have been fixed.</p>
-<p class="why"><strong>Why it matters:</strong> Expect a later next-generation Claude than you might have planned for, and watch whether &#x27;wait before self-improvement&#x27; periods become law.</p>
-<p class="src">Sources: <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">Dario Amodei: We must pace the frontier, part 2</a></p>
-</div>
-<div class="c">
-<span class="tag w">SECONDARY</span> <span class="gr">Frontier Labs</span>
-<h3>Anthropic publishes four lattice-cryptography papers with a quantum attack on Module-LWE that it says does not threaten ML-KEM or ML-DSA in practice</h3>
-<p class="sub"><em>Grounding: Secondary only: AINews (Dec 1) and OfficeChai coverage found in search. Anthropic&#x27;s own post and the papers were not fetched in this run.</em></p>
-<p>According to AINews, the main result is a quantum algorithm faster than known methods only at key sizes far larger than deployed ones. Anthropic says it found no practical threat and still regards ML-KEM and ML-DSA as strong. Search results also mention a Lean 4 formalization. The Cryptography Incident Review Group called the attack impractical at current parameters.</p>
-<p class="why"><strong>Why it matters:</strong> No action needed. It is a reason to keep post-quantum migrations crypto-agile, with a fallback on different mathematics.</p>
-<p class="src">Sources: <a href="https://officechai.com/ai/anthropic-discovers-quantum-algorithm-against-ml-kem-and-ml-dsa-lattice-cryptography-but-post-quantum-encryption-remains-safe/">OfficeChai</a></p>
+<span class="tag w">SINGLE SOURCE</span> <span class="gr">Frontier Labs</span>
+<h3>OpenAI announces GPT-6.2 Cyber with an expanded AWS partnership, including OpenAI models running inside customer data centers</h3>
+<p class="sub"><em>Grounding: Single secondary source: AINews (Dec 3), summarizing OpenAI and AWS posts that were not fetched. A sponsored AWS block in the TLDR newsletter mentions the same partnership.</em></p>
+<p>According to AINews, eligible customers get early access to GPT-6.2 Cyber through the OpenAI API, Codex and Amazon Bedrock, with up to $25M in AWS credits for cyber uses in essential services. Through AWS AI Factories, customers can run OpenAI models in their own data centers behind the standard Bedrock APIs, with AWS operating the hardware.</p>
+<p class="why"><strong>Why it matters:</strong> If data residency has kept you off hosted frontier models, managed on-premises inference is now an option to price. You still don&#x27;t get the weights.</p>
+<p class="src">Sources: <a href="https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/">AINews (Latent Space)</a></p>
 </div>
 </div>
 <h2>Research</h2>
 <div class="g">
 <div class="c">
 <span class="gr">Research</span>
-<h3>Weights as code: an LLM-written compiler fills 97% of a small model&#x27;s weights from corpus statistics, cutting perplexity 11% against a matched baseline</h3>
-<p class="sub"><em>Grounding: Primary (project page for preprint 202611.3172 by Youngseong Kim; fetched) plus the TLDR AI and TLDR Dev summaries. Single author, not peer reviewed.</em></p>
-<p>A program written by an LLM turns 31.8B tokens of FineWeb-Edu statistics into frozen sparse tables, and a 103M-parameter Transformer is trained on top. Held-out perplexity was 46.4 against 52.1 for a matched model. An external edit layer absorbed 10,000 fact edits, answering 99.9% of edited questions and leaving 98.2% of unrelated answers unchanged. Fine-tuning and LoRA recalled at most 36.3%.</p>
-<p class="why"><strong>Why it matters:</strong> It&#x27;s an early but concrete sign that knowledge edits can live in an explicit, inspectable layer instead of retraining. Treat the numbers as small-scale.</p>
-<p class="src">Sources: <a href="https://weights-as-code.pages.dev/">weights-as-code project page</a> · <a href="https://github.com/Kim-Ai-gpu/wtable-lm">Code: Kim-Ai-gpu/wtable-lm</a></p>
+<h3>At a budget of 100 agents, ten teams of ten sharing a plain forum beat the best of 100 solo agents on 10 of 12 tasks</h3>
+<p class="sub"><em>Grounding: Primary (authors&#x27; post for arXiv 2611.09798, Nov 26, by Junlin Wang, Haozhe Chen, Zhuang Liu and colleagues at Duke, Princeton, NYU and Modal Labs; fetched) plus the TLDR Dev summary (Dec 2). The arXiv PDF was not read.</em></p>
+<p>All runs used Qwen3.8-27B for 12 hours per agent. Teams averaged 27% better than best-of-100 solo runs, and the advantage grew from 10% at a budget of 10 agents. A flat forum with post, list and read commands beat a Q&amp;A site, hourly status cards, an LLM supervisor, and a manager with nine workers. Every result keeps the best team by a verifier&#x27;s score, which the authors name as an open problem for tasks without one.</p>
+<p class="why"><strong>Why it matters:</strong> If you already run many agents on a problem with a checkable score, let small groups share findings before you add a manager agent.</p>
+<p class="src">Sources: <a href="https://isthatyou.github.io/posts/agent-teams/">Post: The Amazing Effectiveness of Agent Teams</a> · <a href="https://arxiv.org/abs/2611.09798">arXiv 2611.09798</a></p>
 </div>
 <div class="c">
 <span class="gr">Research</span>
-<h3>Mistral Multimodal Embed: an open 1.24B model that puts images, video and text in one embedding space</h3>
-<p class="sub"><em>Grounding: Primary (Mistral news post, Nov 30; fetched) plus the TLDR AI summary. Benchmarks are vendor-reported.</em></p>
-<p>It is Apache 2.0 and produces 1024-dimensional embeddings. On Mistral&#x27;s own runs across 37 benchmarks, it reports mean image-retrieval R@1 of 80.2% against 77.5% for Qwen3-VL-Embedding-2B, and video R@1 of 64.0% against 61.9%. It trails on some classification tasks.</p>
-<p class="why"><strong>Why it matters:</strong> It&#x27;s a self-hostable option for multimodal RAG and search that avoids running separate image and text encoders.</p>
-<p class="src">Sources: <a href="https://mistral.ai/news/mistral-multimodal-embed/">Mistral: Multimodal Embed</a></p>
+<h3>Evil Martians: coding agents solved about 65% of tasks in typed and dynamic languages alike, and type errors took under 1% of their time</h3>
+<p class="sub"><em>Grounding: Primary (Evil Martians post by Irina Nazarova, Nov 24; fetched) plus the TLDR Dev summary (Dec 2). The author lists small samples and unreliable benchmark language labels as caveats.</em></p>
+<p>The analysis covers SWE-bench Multilingual and Verified plus the team&#x27;s own Rails and Rust runs. In 104 typed-Ruby trials, solve rates were 58% for plain Ruby, 61% with RBS and 57% with Sorbet, while the type tools took 28% and 20% of agent time. No type error caught a bug the tests missed. The post says existing typed code can stay, and it doesn&#x27;t expect a migration to improve agent results.</p>
+<p class="why"><strong>Why it matters:</strong> Don&#x27;t adopt a type checker only to help coding agents. Spend that effort on tests and faster verification steps.</p>
+<p class="src">Sources: <a href="https://evilmartians.com/chronicles/type-errors-cost-our-coding-agents-under-one-percent-of-their-time">Evil Martians</a></p>
+</div>
+<div class="c">
+<span class="gr">Research</span>
+<h3>DX&#x27;s Agent Experience score: sessions with deliberately degraded context used 91% more tokens to reach the same correct answer</h3>
+<p class="sub"><em>Grounding: Primary (DX&#x27;s Engineering Enablement newsletter, Dec 2, by Brian Houck; read in the inbox). Vendor research; the linked arXiv paper was not found or fetched. The 91% figure comes from one task run 12 times.</em></p>
+<p>A rubric-guided model rates agent session transcripts from 1 to 5 on clarity, actionability, fidelity and efficiency of the context the agent was given. Across five judge models it flagged 70% of the context problems DX injected, and also flagged 27% of dimensions with no injected problem. DX says it also ran the scorer on 1,000 real session transcripts.</p>
+<p class="why"><strong>Why it matters:</strong> Output checks miss wasted effort. Track tokens per task alongside pass rates, and treat a transcript judge&#x27;s flags as leads to review.</p>
+<p class="src">Sources: <a href="https://newsletter.getdx.com/p/we-figured-out-how-to-measure-agent">Engineering Enablement (DX)</a></p>
 </div>
 </div>
 <h2>Engineering &amp; Tooling</h2>
 <div class="g">
 <div class="c">
 <span class="gr">Engineering &amp; Tooling</span>
-<h3>AWS Project C2 pairs LLM agents with automated reasoning and reports 800+ bugs across 22 open-source projects</h3>
-<p class="sub"><em>Grounding: Primary (About Amazon, Nov 30; fetched) plus the TLDR AI summary. Self-reported, with no false-positive rate published.</em></p>
-<p>The loop infers what the code is meant to do, tries to prove the implementation meets it, and on a mismatch decides whether the intent or the code is wrong. Confirmed bugs get a reproducing test, a severity and a formally checked fix. Examples include a Raft lease bug where a stale leader could revoke new owners&#x27; leases. Access is limited to selected customers.</p>
-<p class="why"><strong>Why it matters:</strong> It&#x27;s another case where the gain comes from a verifier around the model, not from the model. Ask for false-positive rates before you trust it.</p>
-<p class="src">Sources: <a href="https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss">About Amazon: Project C2</a></p>
+<h3>Stripe&#x27;s integration evals: agents averaged 78.1% on rubric criteria, but only 29.4% of runs met every required one</h3>
+<p class="sub"><em>Grounding: Primary (Stripe engineering post, Nov 19, by Kiran Prasad, Yiing Chau Mak and Manish Kurse; the stripe/forge README; both fetched) plus the TLDR Dev summary (Dec 2). Grading is by an LLM judge, and the code agents write is never executed.</em></p>
+<p>Stripe ran 69 scenarios across 14 model and harness pairs, with a simulated developer revealing requirements over several turns. Each criterion is marked MUST or SHOULD and graded by a separate judge call. Adding Stripe&#x27;s agent plugin raised every pair&#x27;s average by 2.7 to 7.9 points and cut references to outdated API parameters from 7% to 1.3%. The best strict pass rate was 52.9%, for GPT-6 Astra in Codex with the plugin.</p>
+<p class="why"><strong>Why it matters:</strong> An average rubric score overstates how often an integration is shippable. Report an all-required-criteria pass rate for your own agent evals as well.</p>
+<p class="src">Sources: <a href="https://stripe.dev/blog/stripe-integration-evals-methodology">Stripe: Measuring real-world coding agent performance</a> · <a href="https://github.com/stripe/forge">GitHub: stripe/forge</a></p>
 </div>
 <div class="c">
 <span class="gr">Engineering &amp; Tooling</span>
-<h3>Airbnb cut LLM evaluation from weeks to about a day with cached references and judge scores and small LoRA hotfix adapters</h3>
-<p class="sub"><em>Grounding: Primary (Airbnb Engineering post by Baharak Saberidokht; content retrieved via search results, page not fetched directly) plus the TLDR Dev summary (Dec 1).</em></p>
-<p>The post reports that about three-quarters of LLM-generated references differed across runs on identical inputs, and that the same judge drifted about 1% between runs. Airbnb caches references and judge scores per sample, keyed on the output, judge configuration and metric, so reruns are stable and failed jobs resume. Targeted fixes ship as small LoRA adapters (rank under 50) on top of a shared adapter.</p>
-<p class="why"><strong>Why it matters:</strong> If your eval scores move between identical runs, cache the reference and judge outputs before you tune anything.</p>
-<p class="src">Sources: <a href="https://airbnb.tech/ai-ml/from-weeks-to-a-day-how-we-made-llm-evaluation-fast-enough-to-iterate-on/">Airbnb Engineering: From weeks to a day</a></p>
+<h3>Astral ships ty 1.0, its Rust-based Python type checker and language server, and recommends it for production</h3>
+<p class="sub"><em>Grounding: Primary (Astral blog by Charlie Marsh, Dec 1; fetched) plus the TLDR Dev and TLDR summaries (Dec 2). Benchmarks are Astral&#x27;s own.</em></p>
+<p>ty 1.0 adds built-in support for Pydantic, Django, pytest and attrs, automatic fixes through ty check --fix, and baselines for adopting it on an existing codebase. Astral reports the fastest cold checks on 16 of 18 projects, and 14 false positives on the typing conformance suite against 190 for mypy.</p>
+<p class="why"><strong>Why it matters:</strong> A fast checker makes a cheap verification step for coding agents on Python. Note the Evil Martians item above before expecting it to raise solve rates.</p>
+<p class="src">Sources: <a href="https://astral.sh/blog/ty-1.0">Astral: ty 1.0</a></p>
 </div>
 <div class="c">
 <span class="gr">Engineering &amp; Tooling</span>
-<h3>Google&#x27;s Antigravity Orchestrator switches models mid-task and comes close to Carbon on Terminal-Bench 4.0, 19% faster with 24% less quota</h3>
-<p class="sub"><em>Grounding: Primary (Google blog, Nov 30; fetched) plus the TLDR Dev summary. AINews separately reports Google clarified Antigravity&#x27;s terms on calling it from other harnesses.</em></p>
-<p>Carbon handles planning and verification, Hydrogen writes code and runs tests, and Carbon steps back in when Hydrogen gets stuck. Google says the switch reaches near-Carbon success while finishing 19% faster and using 24% less quota.</p>
-<p class="why"><strong>Why it matters:</strong> It&#x27;s the same lesson as today&#x27;s lead: routing work between models is now a product feature, and it moves cost and latency as much as accuracy.</p>
-<p class="src">Sources: <a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/">Google: Antigravity</a></p>
-</div>
-<div class="c">
-<span class="gr">Engineering &amp; Tooling</span>
-<h3>Slack Code covers the whole pull request lifecycle in a channel, from review requests to merge</h3>
-<p class="sub"><em>Grounding: Primary (Slack blog, Nov 30; fetched) plus the TLDR Founders summary.</em></p>
-<p>You can request reviews, comment, approve and merge from a code channel, with CI results and review feedback in the channel and comments routable to an agent to fix. It supports GitHub.com only, not GitHub Enterprise. Kiro from AWS can create and manage code channels.</p>
-<p class="why"><strong>Why it matters:</strong> Agent-written PRs are moving the review loop into chat. Decide where your team&#x27;s review record lives before it splits across tools.</p>
-<p class="src">Sources: <a href="https://slack.com/blog/news/slack-code-pull-request-lifecycle">Slack: Slack Code</a></p>
+<h3>GitHub Next&#x27;s Projections prototype shows what a change did to a system&#x27;s structure, so reviewers don&#x27;t have to read every line</h3>
+<p class="sub"><em>Grounding: Primary (GitHub Next project page, December 2026; fetched) plus the TLDR summary (Dec 2). Research prototype.</em></p>
+<p>A projection has an extractor that turns part of the codebase into a JSON snapshot, a comparator that diffs two snapshots using rules written in YAML and CEL, and a sandboxed renderer. Examples include package APIs, Prisma data models, Terraform plans and GitHub Actions pipelines. The configuration lives in the repository and can run on each pull request.</p>
+<p class="why"><strong>Why it matters:</strong> As agents write more of the diff, review moves to checking structural effects. This is one concrete design for that.</p>
+<p class="src">Sources: <a href="https://githubnext.com/projects/projections/">GitHub Next: Projections</a></p>
 </div>
 </div>
 <h2>Industry</h2>
 <div class="g">
 <div class="c">
-<span class="tag w">SINGLE SOURCE</span> <span class="gr">Industry</span>
-<h3>Cursor is now Grok Build, and users tag @Build from December 7</h3>
-<p class="sub"><em>Grounding: Single secondary source: the TLDR AI summary of an Engadget article (not fetched). AINews reports the same rename from a SpaceX post.</em></p>
-<p>According to TLDR&#x27;s summary, the app keeps its features under a new name, and SpaceX&#x27;s terminal tool now runs on Cursor&#x27;s software to coordinate coding agents. Tagging in Slack and GitHub changes to @Build on December 7.</p>
-<p class="why"><strong>Why it matters:</strong> If your workflows mention @Cursor in Slack or GitHub automation, update them before December 7.</p>
-<p class="src">Sources: <a href="https://www.engadget.com/2331630/cursor-has-been-officially-grok-ified/">Engadget</a></p>
+<span class="tag w">SECONDARY</span> <span class="gr">Industry</span>
+<h3>NSA tells operators of national security systems to speed up the move to post-quantum cryptography, citing private disclosures from AI labs</h3>
+<p class="sub"><em>Grounding: Secondary only: AINews (Dec 3) and search-result summaries of The Hacker News, NBC News, Al Jazeera and Cybernews. The NSA advisory and the companies&#x27; joint statement were not fetched.</em></p>
+<p>Per these reports, a follow-up statement from the White House cyber office and CISA said the discoveries do not pose an immediate and widespread threat. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle jointly backed faster adoption of NIST&#x27;s post-quantum standards. The affected algorithms have not been named, and AINews reports Cloudflare&#x27;s CEO said the warning is unrelated to Anthropic&#x27;s lattice paper from earlier this week.</p>
+<p class="why"><strong>Why it matters:</strong> Inventory where your services still rely on RSA and elliptic-curve key exchange, and check your TLS and library upgrade paths now.</p>
+<p class="src">Sources: <a href="https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html">The Hacker News</a> · <a href="https://www.nbcnews.com/tech/tech-news/tech-giants-statement-upgrade-encryption-ai-advances-anthropic-nsa-rcna612556">NBC News</a></p>
 </div>
 <div class="c">
 <span class="tag w">SINGLE SOURCE</span> <span class="gr">Industry</span>
-<h3>OpenRouter users spent more on Google models than Anthropic models for the first time in 2026</h3>
-<p class="sub"><em>Grounding: Single secondary source: the TLDR AI summary (Dec 1) of an OpenRouter chart. The original was not fetched.</em></p>
-<p>Per TLDR, Google was also the top model maker by total spend on OpenRouter for the day, and Gemini Neon 4 is now available there. This is a one-day reading.</p>
-<p class="why"><strong>Why it matters:</strong> It&#x27;s a signal on where spend is moving for multi-model routing, not a trend yet.</p>
-<p class="src">Sources: TLDR AI newsletter (Dec 1)</p>
+<h3>Follow-up on Amazon Ergo: Vals ranks it fifth among open-weights models and reports long loops without tool calls</h3>
+<p class="sub"><em>Grounding: Single secondary source: AINews (Dec 3), summarizing posts from Vals that were not fetched.</em></p>
+<p>According to AINews, Ergo scored 56.2% on the Vals Index at $2.18 per test, against 60.9% for Kimi K3.1 Pro at roughly three times the cost. Vals observed loops with no tool calls, including one 164-turn run, and failures near the 1M-token context limit.</p>
+<p class="why"><strong>Why it matters:</strong> The first outside measurement supports yesterday&#x27;s caution: test Ergo&#x27;s behavior on long tasks in your own harness before adopting it.</p>
+<p class="src">Sources: <a href="https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/">AINews (Latent Space)</a></p>
 </div>
 </div>
-<p class="sub" style="margin-top:32px">Dropped from today&#x27;s list: OpenAI&#x27;s &#x27;people must remain in control&#x27; post and its perplexity proposal (policy essays; the post was only seen through a newsletter tracker link), the AI Futures essay on safety-case pacing (opinion), Belfort&#x27;s Bel-0 encrypted inference (no primary page fetched), Codex Cloud&#x27;s browser and desktop update and the Inkling-2-Mini pi adapter (seen only in AINews tweet summaries), the Qwen4 sightings (unreleased; inferred from pull requests), and Ethan Mollick&#x27;s organizational AI gap essay (opinion).</p>
-<p class="sub">Today's deep-dive: <a href="https://praveenjoshi01.github.io/daily-ai-brief/archive/2026-12-02/medium_article_2026-12-02.md">Inside Copilot code review's reviewer panel</a></p>
+<p class="sub" style="margin-top:32px">Dropped from today&#x27;s list: Gemini 4 Live and Live Translate (seen only in AINews; a search did not surface Google&#x27;s announcement), GLM-5.4, Flint 1.1, Step 5 and SubQ Savant (tweet summaries only), Perplexity&#x27;s reported autonomous-agent attack (a search could not confirm it), Discovery Loop&#x27;s seed round and Anthropic&#x27;s reported invariant-subspace proof (secondary accounts only), CellGemma, Trainium3SR and Meta&#x27;s Muse Charm (outside AI engineering), the post-training-systems essay and the incident-investigation research note (tracker links, not fetched), Gray Swan&#x27;s Reward Hacking Benchmark (the page returned only its title), the &#x27;tokenmaxxing&#x27; essays (opinion) and the looped-adapter Reddit posts (unverified).</p>
+<p class="sub">Today's deep-dive: <a href="https://praveenjoshi01.github.io/daily-ai-brief/archive/2026-12-03/medium_article_2026-12-03.md">Freehand: the agent harness that decides almost nothing</a></p>
 </body></html>
