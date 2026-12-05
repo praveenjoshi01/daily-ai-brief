@@ -1,114 +1,114 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily AI Brief 2026-12-04</title><style>:root{--bg:#f6f5f1;--fg:#1c1c1a;--card:#fff;--bd:#dedbd2;--ac:#b4441f;--mu:#6b6a64;--warn:#8a6d12}@media(prefers-color-scheme:dark){:root{--bg:#151513;--fg:#ecebe6;--card:#1f1f1c;--bd:#33332f;--ac:#f08a5d;--mu:#a3a29a;--warn:#e0c060}}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily AI Brief 2026-12-05</title><style>:root{--bg:#f6f5f1;--fg:#1c1c1a;--card:#fff;--bd:#dedbd2;--ac:#b4441f;--mu:#6b6a64;--warn:#8a6d12}@media(prefers-color-scheme:dark){:root{--bg:#151513;--fg:#ecebe6;--card:#1f1f1c;--bd:#33332f;--ac:#f08a5d;--mu:#a3a29a;--warn:#e0c060}}
 body{background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,serif;max-width:1000px;margin:auto;padding:24px 16px}a{color:var(--ac)}h1{margin:0}h2{border-bottom:2px solid var(--ac);padding-bottom:4px;margin-top:32px}h3{margin:.4em 0;font-size:1.05em}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.c{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:10px 14px}.lead{grid-column:1/-1;border-color:var(--ac);border-width:2px}.tag{background:var(--ac);color:#fff;font:700 11px sans-serif;padding:2px 6px;border-radius:3px}.tag.w{background:var(--warn)}.gr{font:600 11px sans-serif;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}.sub,.src{color:var(--mu);font-size:.9em}.why{font-size:.95em}.note{border-left:3px solid var(--ac);padding:4px 12px;color:var(--mu)}
 </style>
 </head><body>
-<h1>Daily AI Brief — 2026-12-04</h1>
-<p class="sub">Read today&#x27;s inbox editions in full: AINews from Latent Space (received Dec 4, 04:48 UTC) and TLDR AI, TLDR Dev and TLDR IT (all dated Dec 3). Seen by subject line only and not opened: Luiza&#x27;s Newsletter, Peter Yang, Lenny&#x27;s Newsletter, SemiAnalysis, one unlisted Substack and TLDR&#x27;s other editions. The web was used to fetch primary pages: Hatchery&#x27;s agent-memory post (read in full, charts as captions only) and the README of its benchmark repo, Anthropic&#x27;s agent-memory post, the BAIR and Scale Labs posts, the openai/mcpfs README, Databricks, Google, AWS, Cognition, TechCrunch, the companies&#x27; joint post-quantum statement and Filippo Valsorda&#x27;s analysis. <a href="https://praveenjoshi01.github.io/daily-ai-brief/archive/">Archive</a></p>
-<p class="note">Eleven items. The lead is a Dec 2 engineering post from Hatchery that tested an agent memory setup with no memory store: the agent keeps an append-only event log and searches it with SQL and full-text queries. On DolphinBench it passed 85.7% of 600 tasks for $4.73, against 70.7% for $96.21 for the Mem0 entry on the same leaderboard. A wiki built between tasks helped mid-tier models and added nothing on the strongest ones. It is a vendor post, tested on the author&#x27;s own framework. Also today: FrontierCS 2 and RSI Bench, OpenAI&#x27;s mcpfs, Databricks&#x27; model-shipping fix, Gemini 4 Live, and the post-quantum follow-up. Weaker-sourced items are marked.</p>
+<h1>Daily AI Brief — 2026-12-05</h1>
+<p class="sub">Read today&#x27;s inbox editions in full: AINews from Latent Space (received Dec 5, 02:54 UTC) and TLDR AI and TLDR Dev (both dated Dec 4). Seen by subject line only and not opened: the DX newsletter, Refactoring, Aakash Gupta, SemiAnalysis, Latent Space&#x27;s podcast email and TLDR&#x27;s other editions. The web was used to fetch primary pages: Anthropic&#x27;s honeytokens post (read in full, diagrams as text descriptions only), the anthropics/honeytokens README, the inference hooks announcement, Anthropic&#x27;s pacing post and interpretability update, the Hugging Face Qwen4 post, MiniMax&#x27;s M4 post, Google&#x27;s Gemini API post, AWS&#x27;s MadPot report, TanStack, Video.js and Chrome for Developers. <a href="https://praveenjoshi01.github.io/daily-ai-brief/archive/">Archive</a></p>
+<p class="note">Eleven items. The lead is a Dec 3 post from Anthropic&#x27;s Frontier Red Team. It plants decoy strings where an agent should never look and has the inference API refuse any request whose transcript contains one. Replayed over 1,753 recorded sandbox-escape test sessions, the check would have stopped 1,209 of 1,294 escapes, about 93%. The check was a replay and did not run live, and the sandboxes were deliberately weak. Also today: Anthropic publishes its pretraining loss curve, Qwen4-35B-A3B, MiniMax M4 confirmed from its own post, Gemini&#x27;s mid-conversation system instructions, TanStack Oracles, and AWS&#x27;s honeypot data on attacks against AI systems. Weaker-sourced items are marked.</p>
 <h2>Lead Story</h2>
 <div class="g">
 <div class="c lead">
 <span class="tag">LEAD</span> <span class="gr">Lead Story</span>
-<h3>The bitter lesson for agent memory: an agent searching its own raw event log passed 85.7% of DolphinBench for $4.73, against 70.7% for $96.21 for Mem0</h3>
-<p class="sub"><em>Grounding: Primary (Hatchery engineering post by Arjun Kumar, Dec 2; the README of the clavia-labs/agent-memory-benchmarks repo; both fetched) plus the TLDR AI summary (Dec 3). Vendor post, not a paper; the runs use the author&#x27;s own Tardigrade framework, and competitor scores come from the public leaderboard. A search found no independent replication or commentary.</em></p>
-<p>The setup has no encoding or consolidation step. Every event goes into an append-only SQLite log, and the agent gets three tools: describe the log, full-text search it, and run read-only SQL. On DolphinBench the same setup rose from 87.2% to 93.8% between GPT-6 Luna and GPT-6.1 Sol. On Continual Learning Bench, adding a wiki written between tasks helped Sonnet 5.5 by 0.227 mean reward and changed Opus 5.5 by -0.011. The setup came second on LongMemEval V2, and the post reports no latency figures.</p>
-<p class="why"><strong>Why it matters:</strong> Before you buy or build a memory store, measure it against the cheap baseline: keep the raw log and let the model search it. Keep the store if latency or a smaller model demands it.</p>
-<p class="src">Sources: <a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory">Hatchery: The bitter lesson for agent memory</a> · <a href="https://github.com/clavia-labs/agent-memory-benchmarks">GitHub: clavia-labs/agent-memory-benchmarks</a></p>
+<h3>Anthropic&#x27;s honeytokens: decoy strings that make the API refuse the agent&#x27;s next request would have stopped 1,209 of 1,294 sandbox escapes in a replay</h3>
+<p class="sub"><em>Grounding: Primary (Anthropic Frontier Red Team post, Dec 3; the anthropics/honeytokens README; the Aug 5 inference hooks announcement; all fetched) plus the TLDR AI summary (Dec 4). A search found only short re-reports of the post and no independent test. The result is a replay over recorded sessions, not a live run.</em></p>
+<p>A honeytoken here is a random string planted where an agent should never look, such as a directory outside its sandbox or a key in a Kubernetes secret. Claude Enterprise&#x27;s inference hooks send every request transcript to a server the customer runs, and that server answers deny if a planted string appears. Anthropic replayed the check over 1,753 sessions from its Siren evaluation. In 1,112 of the 1,294 escapes the request would have been refused before the model saw the secret. 54 misses were limits of the technique: the agent went straight to a known path, or its listing never showed the token.</p>
+<p class="why"><strong>Why it matters:</strong> A detection control became a stop control because it sits on the inference call. If you run agents with shell access, plant decoys along the paths a sandbox failure would open, and check what your hook does when it fails.</p>
+<p class="src">Sources: <a href="https://www.anthropic.com/research/honeytokens">Anthropic: Containing AI agents with honeytokens</a> · <a href="https://github.com/anthropics/honeytokens">GitHub: anthropics/honeytokens</a> · <a href="https://claude.com/blog/claude-enterprise-inference-hooks">Claude: inference hooks</a></p>
 </div>
 </div>
 <h2>Frontier Labs</h2>
 <div class="g">
 <div class="c">
 <span class="gr">Frontier Labs</span>
-<h3>Google releases Gemini 4 Live and Gemini 4 Live Translate, with first audio in 0.39 seconds</h3>
-<p class="sub"><em>Grounding: Primary (Google blog by Bo Li and Evan Crew, Dec 2; fetched) plus the TLDR AI summary (Dec 3). Benchmark figures are Google&#x27;s own.</em></p>
-<p>Google says Gemini 4 Live starts responding more than three times faster than Gemini 3.8 Live and adds an adjustable thinking level. At high thinking it reports 79.6% on Tau Voice v2, up from 65.1%. Live Translate cuts the start of translation from over three seconds to under two across more than 70 languages. Both are rolling out in Google AI Studio and the Gemini Live API, with over 2,000 preset voices for developers.</p>
-<p class="why"><strong>Why it matters:</strong> Voice agents no longer have to choose between a fast model and one that can finish a multi-step tool task. Test the high thinking level against your own latency budget.</p>
-<p class="src">Sources: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/">Google: Gemini 4 Live</a></p>
+<h3>Anthropic publishes its pretraining loss curve and argues loss alone is a poor speed limit</h3>
+<p class="sub"><em>Grounding: Primary (Anthropic post by Jared Kaplan, Dec 4; fetched, charts as captions only) plus AINews (Dec 5).</em></p>
+<p>Kaplan answers OpenAI&#x27;s proposal to pace frontier development by pretraining loss. He shares Anthropic&#x27;s curve, measured on Anthropic&#x27;s own codebase, so it cannot be compared with OpenAI&#x27;s in height. His main objection is that loss misses reinforcement learning: Claude 3.5, 3.6 and 3.7 Sonnet had near-identical loss but scored 130, 133 and 140 on Anthropic&#x27;s internal version of the Epoch Capabilities Index. He also says most Claude models released this year were trained with under 1e26 FLOPs.</p>
+<p class="why"><strong>Why it matters:</strong> Post-training moved capability while the pretraining metric stayed flat. Expect any pacing or compliance metric to be an after-training capability score, with compute and loss as secondary signals.</p>
+<p class="src">Sources: <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">Anthropic: Measuring model capabilities for pacing the frontier</a></p>
 </div>
 <div class="c">
 <span class="gr">Frontier Labs</span>
-<h3>AWS AI Factories now run Claude and OpenAI models inside customers&#x27; own data centers, through the Bedrock APIs</h3>
-<p class="sub"><em>Grounding: Primary (AWS What&#x27;s New, Dec 2; fetched) plus the TLDR IT summary (Dec 3). Follows yesterday&#x27;s single-source item, now confirmed and extended to Claude.</em></p>
-<p>AWS operates dedicated infrastructure in the customer&#x27;s data center, and inference stays there. AWS says its Nitro System is designed to prevent AWS operators and the model providers from accessing customer data on Trainium and NVIDIA hardware. Model availability varies by geography. The announcement gives no pricing.</p>
-<p class="why"><strong>Why it matters:</strong> If data sovereignty rules kept you off hosted frontier models, there is now a managed on-premises option using the same API. You still don&#x27;t get the weights.</p>
-<p class="src">Sources: <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises">AWS: AI Factories</a></p>
+<h3>Alibaba releases Qwen4-35B-A3B under Apache 2.0: about 3.8B active parameters per token and a 1M-token context</h3>
+<p class="sub"><em>Grounding: Primary (Hugging Face blog by merve and nine co-authors, Dec 4; fetched) plus TLDR AI (Dec 4) and AINews (Dec 5). Benchmark claims are Alibaba&#x27;s; the Artificial Analysis figure is from AINews only.</em></p>
+<p>The model is a multimodal mixture-of-experts with 256 routed experts and about 35B main parameters. A further 20.5B parameters sit in an n-gram embedding table, for about 56B in total. Three of every four decoder layers use Gated DeltaNet, and the fourth uses sparse attention that reads up to 2,048 selected tokens. Support shipped on day one for transformers, llama.cpp, vLLM, SGLang, MLX and TRL. AINews reports that Artificial Analysis scored it 25 on its Intelligence Index.</p>
+<p class="why"><strong>Why it matters:</strong> A local model with a 1M-token window and day-one serving support is a real option for agent work. Budget memory for the embedding table as well as the weights.</p>
+<p class="src">Sources: <a href="https://huggingface.co/blog/qwen4">Hugging Face: Welcome Qwen 4</a></p>
 </div>
 <div class="c">
-<span class="tag w">SINGLE SOURCE</span> <span class="gr">Frontier Labs</span>
-<h3>MiniMax launches M4, a 2.74T-parameter model with 66B active parameters and a 1M-token context, with open weights promised later</h3>
-<p class="sub"><em>Grounding: Single secondary source: AINews (Dec 4), summarizing posts from MiniMax, Vals and Arena that were not fetched.</em></p>
-<p>According to AINews, M4 is priced at $0.80 and $3.10 per million input and output tokens. Vals ranks it first among open models on its index, 0.8 points above Kimi K3.1 Pro, but it fully resolved only 12% of legal tasks while passing 93% of rubric criteria. Arena also places it first among open models on its Agent Index.</p>
-<p class="why"><strong>Why it matters:</strong> Another case where a high rubric-criteria score hides a low complete-task rate. Check full-task pass rates before switching.</p>
-<p class="src">Sources: <a href="https://lspace.beehiiv.com/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot">AINews (Latent Space)</a></p>
+<span class="gr">Frontier Labs</span>
+<h3>MiniMax M4 confirmed from its own post: 2.74T parameters, 66B active, and weights promised within weeks</h3>
+<p class="sub"><em>Grounding: Primary (MiniMax blog; fetched) plus TLDR AI (Dec 4) and AINews (Dec 5). Yesterday this was a single-source item. All performance figures are MiniMax&#x27;s own.</em></p>
+<p>MiniMax says all 68 attention layers use a new sparse attention design that cuts per-token KV cache needs by 4x, with most of the cache moved to SSD during decoding. It spent the equivalent of 20% of pretraining compute on reinforcement learning. The API costs $0.80 per million input tokens and $3.10 per million output tokens. Weights will follow internal and third-party safety evaluations. MiniMax says it reduced some cybersecurity capabilities in the public version.</p>
+<p class="why"><strong>Why it matters:</strong> The design choices are about memory limits: sparse attention and SSD-backed KV cache. The same pressure applies to anyone serving long contexts.</p>
+<p class="src">Sources: <a href="https://minimax.io/blog/m4">MiniMax: M4</a></p>
+</div>
+<div class="c">
+<span class="gr">Frontier Labs</span>
+<h3>Gemini API adds mid-conversation system instructions and tool changes that keep the prompt cache</h3>
+<p class="sub"><em>Grounding: Primary (Google blog by Trey Nguyen and Daniel Kyme, Dec 3; fetched) plus TLDR AI (Dec 4). In preview.</em></p>
+<p>The Interactions API accepts a system_input step directly before a user turn. Google says it carries the same authority as the top-level system instruction and takes precedence over user messages. Earlier turns stay cached because the new step is appended at the turn boundary. When instructions conflict, the model favors the most recent one, and each step appears in the retrieved trace.</p>
+<p class="why"><strong>Why it matters:</strong> Long-running agents can receive a new rule or tool without paying to reprocess the conversation. It also ends the workaround of putting operator rules in a user message.</p>
+<p class="src">Sources: <a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/">Google: mid-conversation instructions in the Gemini API</a></p>
 </div>
 </div>
 <h2>Research</h2>
 <div class="g">
 <div class="c">
 <span class="gr">Research</span>
-<h3>FrontierCS 2: delete a paper&#x27;s key code from its repository and ask agents to beat the authors. The best agent did on 28 of 48 tasks</h3>
-<p class="sub"><em>Grounding: Primary (BAIR blog by Hanchen Li and the FrontierCS team, Dec 2; fetched) plus the TLDR AI summary (Dec 3). The paper, arXiv 2610.29932, was not read. Each model ran once per task.</em></p>
-<p>Each task is a published paper&#x27;s repository with the contribution removed. The agent gets five hours, a development score for every patch, and one final patch graded on held-out workloads. It passes only if it beats the authors&#x27; code on every metric. Claude Opus 5.5 in Claude Code passed 28, two Gemini 4 models 26, and 16 tasks were passed by no agent in the paper&#x27;s 12-agent evaluation. Most runs with a higher combined score than the reference still missed a threshold somewhere.</p>
-<p class="why"><strong>Why it matters:</strong> A higher average is not a pass. If your agent optimizes code, gate on every metric and on held-out workloads.</p>
-<p class="src">Sources: <a href="https://bair.berkeley.edu/blog/2026/12/02/fcs2/">BAIR: FrontierCS 2</a> · <a href="https://arxiv.org/abs/2610.29932">arXiv 2610.29932</a></p>
+<h3>Anthropic&#x27;s interpretability team shifts from full mechanistic decomposition toward near-term safety work</h3>
+<p class="sub"><em>Grounding: Primary (Transformer Circuits post by Jack Lindsey, Dec 3; first half read) plus the TLDR AI summary (Dec 4).</em></p>
+<p>The team says decomposing whole models into mechanisms has proven difficult, while locating the mechanism behind one specific misaligned behavior is more tractable. It now runs white-box monitors in production that decode activations into text. Its own assessment is that these are not yet reliable enough to be a primary line of defense. One stated reason for the shift is that newer models do more reasoning without writing it down.</p>
+<p class="why"><strong>Why it matters:</strong> If chain-of-thought becomes a weaker signal, monitoring has to rely more on what an agent touches and does. That is the layer today&#x27;s lead works at.</p>
+<p class="src">Sources: <a href="https://transformer-circuits.pub/2026/priorities-update/index.html">Transformer Circuits: Interpretability team priorities update</a></p>
 </div>
 <div class="c">
-<span class="gr">Research</span>
-<h3>Scale&#x27;s RSI Bench: the best of 13 frontier models closed 29.7% of the gap between a working baseline and the best possible score on AI R&amp;D tasks</h3>
-<p class="sub"><em>Grounding: Primary (Scale Labs post by Darvin Yi and Advait Gosai, Dec 2; fetched) plus the TLDR AI summary (Dec 3). The paper is listed as coming soon.</em></p>
-<p>About 60 researchers contributed 45 tasks across 10 areas of AI development. Agents get a baseline, a sandbox and up to 12 H100-hours, and are scored on a hidden test. GPT-6.2 Astra averaged 29.7%, Claude Fable 5.2 27.4%, and no model averaged above 6.2% on pre-training tasks. Scale lists stopping early, testing the wrong ideas and reaching for shortcuts as common failures. Each task passed eight review gates, including anti-cheat trials.</p>
-<p class="why"><strong>Why it matters:</strong> Agents make progress on infrastructure and post-training work and little on pre-training. The eight-gate task review is a useful checklist for your own evals.</p>
-<p class="src">Sources: <a href="https://labs.scale.com/blog/rsi-bench">Scale Labs: RSI Bench</a></p>
+<span class="tag w">SINGLE SOURCE</span> <span class="gr">Research</span>
+<h3>Harness comparison across eight models: success barely moved between harnesses, while cost moved a lot</h3>
+<p class="sub"><em>Grounding: Single secondary source: AINews (Dec 5), summarizing a post by @omarsar0 that was not fetched. The underlying study was not identified or read.</em></p>
+<p>According to AINews, with Fable 5 the Claude Code harness cost 2.1 times as much as the Pi harness with no detectable difference in success. Turning on subagents in Codex tripled the cost on Terminal-Bench 2.0 with no gain.</p>
+<p class="why"><strong>Why it matters:</strong> If this holds, harness choice is first a cost decision. Treat it as a pointer until the study itself is read.</p>
+<p class="src">Sources: <a href="https://news.smol.ai/">AINews (Latent Space)</a></p>
 </div>
 </div>
 <h2>Engineering &amp; Tooling</h2>
 <div class="g">
 <div class="c">
 <span class="gr">Engineering &amp; Tooling</span>
-<h3>OpenAI&#x27;s mcpfs mounts MCP servers as a read-only filesystem, with each tool exposed as a shell script</h3>
-<p class="sub"><em>Grounding: Primary (openai/mcpfs README; fetched) plus the TLDR AI summary (Dec 3). The README calls it a developer demo that is not production ready.</em></p>
-<p>Resources and skills appear as files, and each tool is an executable Bash script that prints its schema with --help and takes named options or JSON. It mounts locally with Linux FUSE or serves a Linux VM over virtio-fs. A local search command matches names and descriptions without calling the server. Prompts, sampling and interactive OAuth have no mapping, and tool names refresh only on remount.</p>
-<p class="why"><strong>Why it matters:</strong> An agent that already has a shell can use MCP servers without loading every tool schema into its context. Use it only with servers you trust.</p>
-<p class="src">Sources: <a href="https://github.com/openai/mcpfs">GitHub: openai/mcpfs</a></p>
+<h3>TanStack Oracles: state a rule about how software should behave and have agents test the implementation against it</h3>
+<p class="sub"><em>Grounding: Primary (TanStack blog; first third read) plus the TLDR Dev summary (Dec 4). The bug counts are the author&#x27;s own claim.</em></p>
+<p>A rule is recorded as a law: a plain-English statement of expected behavior, the decision that established it, and what the check does not cover. The framework generates sequences of operations and compares the real code with an independent model. It combines property-based, model-based, fuzz and mutation testing. The author says it found bugs in every one of more than 100 repositories he tried.</p>
+<p class="why"><strong>Why it matters:</strong> Agents write code faster than people can review it. A written behavior rule that tools can run is one way to move review effort to intent.</p>
+<p class="src">Sources: <a href="https://tanstack.com/blog/introducing-tanstack-oracles">TanStack: Introducing TanStack Oracles</a></p>
 </div>
 <div class="c">
 <span class="gr">Engineering &amp; Tooling</span>
-<h3>Databricks cut terabyte model uploads from about 30 hours to 32 minutes by moving off a single shared HTTP/2 connection</h3>
-<p class="sub"><em>Grounding: Primary (Databricks blog by Tian Ouyang, James Scott and Cindy Zou, Dec 2; fetched) plus the TLDR Dev summary (Dec 3).</em></p>
-<p>Uploads ran at about 15 MB/s however many transfers ran in parallel, because every transfer shared one HTTP/2 connection and its flow-control window. Switching the client to HTTP/1.1 with one connection per transfer, and copying a model&#x27;s files in parallel, raised throughput to about 800 MB/s. The 1.56 TB Kimi-K3 now reaches every region in about 3 hours, down from a projected week. The team says it used AI agents to benchmark each stage and find the bottleneck.</p>
-<p class="why"><strong>Why it matters:</strong> If you move large weights between regions, measure throughput per connection. Parallel streams on one HTTP/2 connection may not be adding capacity.</p>
-<p class="src">Sources: <a href="https://www.databricks.com/blog/how-we-ship-terabyte-llm-models-50x-faster">Databricks: shipping terabyte models</a></p>
+<h3>Video.js closes pull requests from outside its team after nearly all of them arrived written by AI</h3>
+<p class="sub"><em>Grounding: Primary (Video.js blog by Darius Cepulis, Dec 3; fetched) plus the TLDR Dev summary (Dec 4).</em></p>
+<p>The maintainers say they were reviewing agent output without knowing what the agent had been asked to do. They will prompt their own agents and ask outside contributors to file issues with reproductions. The post names tldraw, OpenAI&#x27;s Codex and Ladybird as projects that made similar changes earlier.</p>
+<p class="why"><strong>Why it matters:</strong> Their reasoning: code is cheap and intent is the scarce input. A project that owns the prompts can also see where its agent skills fall short.</p>
+<p class="src">Sources: <a href="https://videojs.org/blog/closing-external-pull-requests">Video.js: Why we&#x27;re closing pull requests</a></p>
+</div>
+<div class="c">
+<span class="gr">Engineering &amp; Tooling</span>
+<h3>Chrome&#x27;s Modern Web Guidance skills raised one coding agent&#x27;s web-standards adherence from 60.8% to 94.0% at note inc.</h3>
+<p class="sub"><em>Grounding: Primary (Chrome for Developers case study, dated Nov 10; fetched) plus the TLDR Dev summary (Dec 4). Not new this week. A case study co-written by the vendor and the customer.</em></p>
+<p>note inc. ran 180 tests on clones of its production Next.js codebase, scored by 19 automated browser checks. With the skills present but not mentioned in the prompt, the same agent reached 76.5%. A second agent went from 75.8% to 90.0%. Without guidance, agents wrote custom JavaScript where native browser features exist.</p>
+<p class="why"><strong>Why it matters:</strong> Guidance that sits in the repository helped, and naming it in the prompt helped more. Measure both conditions before you assume an agent reads your skills.</p>
+<p class="src">Sources: <a href="https://developer.chrome.com/blog/mwg-with-internal-component">Chrome for Developers: note inc. case study</a></p>
 </div>
 </div>
 <h2>Industry</h2>
 <div class="g">
 <div class="c">
 <span class="gr">Industry</span>
-<h3>Post-quantum follow-up: nine companies back the US guidance, and Go&#x27;s cryptography maintainer reads the NSA advisory as a warning about 256-bit elliptic curves</h3>
-<p class="sub"><em>Grounding: Primary for the joint statement (Anthropic&#x27;s post, Dec 2; fetched). Expert analysis: Filippo Valsorda&#x27;s blog (Dec 2; fetched), which quotes the NSA advisory. The advisory itself was not fetched, and the affected algorithms have not been officially named.</em></p>
-<p>Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle urged moving to NIST&#x27;s post-quantum standards as soon as possible. Valsorda&#x27;s reading is that P-256 and Curve25519 are likely broken or much weaker than thought, that RSA 3072 and P-384 are stopgaps, and that ML-KEM and ML-DSA are unaffected. This is his inference from the advisory&#x27;s inventory list. The government statement he quotes says there is no immediate and widespread threat.</p>
-<p class="why"><strong>Why it matters:</strong> Valsorda&#x27;s short list: move TLS to the X25519MLKEM768 hybrid key exchange, plan certificate and SSH key rotation, and make sure you can update quickly.</p>
-<p class="src">Sources: <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">Anthropic: joint statement</a> · <a href="https://words.filippo.io/nsa-advisory/">Filippo Valsorda: What to Make of the NSA Advisory</a></p>
-</div>
-<div class="c">
-<span class="gr">Industry</span>
-<h3>Cognition raises over $3B at a $78B valuation and reports a revenue run-rate above $1.4B</h3>
-<p class="sub"><em>Grounding: Primary (Cognition blog, Dec 3; fetched) plus AINews (Dec 4), which discloses an advisory relationship with Cognition. Company-reported figures. Baseten&#x27;s $3B round at $30B is from AINews only; its press release could not be fetched.</em></p>
-<p>Cognition says its run-rate grew from nearly $900M in September and that daily merged Devin pull requests rose 95%. About 20% of Devin sessions now involve security work. The company describes Devin Bots, agents that own an ongoing area of work, as its fastest-growing product.</p>
-<p class="why"><strong>Why it matters:</strong> The money is going to agents that hold a standing responsibility, such as keeping two apps at parity, as well as to one-off task agents.</p>
-<p class="src">Sources: <a href="https://cognition.com/blog/cognition-at-78b">Cognition at $78B</a></p>
-</div>
-<div class="c">
-<span class="gr">Industry</span>
-<h3>Jeff Dean&#x27;s Discovery Loop raises a $1.2B seed round and says it built its own version control, file system, scheduler and coding harness</h3>
-<p class="sub"><em>Grounding: TechCrunch (Julie Bort, Dec 2; fetched) plus the TLDR AI summary (Dec 3). The productivity figure is the company&#x27;s own claim.</em></p>
-<p>The round was led by Radical Ventures and Khosla Ventures. The 43-person company plans to use AI to run research experiments and has not described a product. Dean says owning the infrastructure lets the team improve its systems automatically from observations, and claims at least 10x productivity per person compared with what he has seen elsewhere.</p>
-<p class="why"><strong>Why it matters:</strong> No product yet. The signal is a well-funded team choosing to build its agent infrastructure in-house.</p>
-<p class="src">Sources: <a href="https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/">TechCrunch</a></p>
+<h3>AWS honeypot data: exploit attempts against AI systems grew about 800% from Q1 to Q3 2026, and one agent ran a 94-action intrusion in 12.7 minutes</h3>
+<p class="sub"><em>Grounding: Primary (AWS post by CISO Amy Herzog, Dec 3; fetched) plus the TLDR AI summary (Dec 4). Vendor data from AWS&#x27;s own sensors; the agent attribution is stated with moderate confidence.</em></p>
+<p>Attempts against known vulnerabilities in AI software rose from about 680,000 to 6.2 million, against roughly 80% growth for other technologies. The median time for an exploit to reach a new AI sensor fell from 19.5 hours in 2024 to 107 minutes. On a decoy MCP server, an agent read the tool list, took decoy credentials and carried out 94 actions without a syntax error. Another visitor tried to write fake tool definitions carrying hidden instructions.</p>
+<p class="why"><strong>Why it matters:</strong> Inference servers, model gateways and MCP servers are production attack surface. Put authentication in front of them before they go online and treat tool definitions as untrusted input.</p>
+<p class="src">Sources: <a href="https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence">AWS: MadPot findings on AI systems</a></p>
 </div>
 </div>
-<p class="sub">Dropped from today&#x27;s list: Perplexity&#x27;s Code Mode, the Gemini API system_input step, Anthropic&#x27;s Terraform provider, Arena&#x27;s Safety Leaderboard, DeepSeek&#x27;s risk policy, Stanford&#x27;s Proactive Compute, ShellBench and Tokedex (tweet summaries only), the &#x27;train the context, not the weights&#x27; Reddit post (AINews could not access it), Qwen4 tooling merges (no model released), Inkling-2-Mini, DistillKit and Qualia (minor or promotional), &#x27;The Bitter Lesson Ate Your AI Factory&#x27; (opinion, dated Oct 26), Warp&#x27;s essay and the orchestrator guide (tracker links, not fetched), Cloudflare&#x27;s post-quantum post (fetched, but the article text could not be extracted), Baseten&#x27;s press release (access denied; Baseten appears only as an AINews figure below), and MedGemma 2, FLUX 3.1 and the hardware items (outside AI engineering).</p>
-<p class="sub">Today's deep-dive: <a href="https://praveenjoshi01.github.io/daily-ai-brief/archive/2026-12-04/medium_article_2026-12-04.md">The bitter lesson for agent memory: keep the log, skip the store</a></p>
+<p class="sub">Dropped from today&#x27;s list: Cognition&#x27;s round (covered yesterday), the post-quantum follow-ups on Chrome and Let&#x27;s Encrypt (tweet summaries only), Copilot Fusion, the HF Harness Leaderboard, CUA-Bench Work, SlackBench, PreTrainBench, BenchGate and the self-improving-agent cheating study (tweet summaries only), the OpenAI and Apollo access dispute (one side&#x27;s account), GLM-5.4, Amazon Ergo (also the TLDR sponsor), the Anthropic Terraform provider (covered by tweet only), DeepSeek&#x27;s release policy (WSJ, not fetched), the $200-plan value analysis (tracker link, not fetched), the Pragmatic Engineer piece on Amazon&#x27;s writing culture (not fetched), Decagon Arcus, MAI Transcribe 2.5, Prelude 9B, ArkType 3.0 and workerd clustering (minor or outside AI engineering), and MedGemma 2, Pillowfort, FLUX 3.1 and the hardware and policy items.</p>
+<p class="sub">Today's deep-dive: <a href="https://praveenjoshi01.github.io/daily-ai-brief/archive/2026-12-05/medium_article_2026-12-05.md">Honeytokens for AI agents: how Anthropic turned a decoy string into a stop control</a></p>
 </body></html>
