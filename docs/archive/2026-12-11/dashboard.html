@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily AI Brief 2026-12-11</title><style>:root{--bg:#f6f5f1;--fg:#1c1c1a;--card:#fff;--bd:#dedbd2;--ac:#b4441f;--mu:#6b6a64;--warn:#8a6d12}@media(prefers-color-scheme:dark){:root{--bg:#151513;--fg:#ecebe6;--card:#1f1f1c;--bd:#33332f;--ac:#f08a5d;--mu:#a3a29a;--warn:#e0c060}}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,serif;max-width:1000px;margin:auto;padding:24px 16px}a{color:var(--ac)}h1{margin:0}h2{border-bottom:2px solid var(--ac);padding-bottom:4px;margin-top:32px}h3{margin:.4em 0;font-size:1.05em}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.c{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:10px 14px}.lead{grid-column:1/-1;border-color:var(--ac);border-width:2px}.tag{background:var(--ac);color:#fff;font:700 11px sans-serif;padding:2px 6px;border-radius:3px}.tag.w{background:var(--warn)}.gr{font:600 11px sans-serif;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}.sub,.src{color:var(--mu);font-size:.9em}.why{font-size:.95em}.note{border-left:3px solid var(--ac);padding:4px 12px;color:var(--mu)}
+</style>
+</head><body>
+<h1>Daily AI Brief — 2026-12-11</h1>
+<p class="sub">Editions read in full from the inbox, all dated Dec 10: TLDR AI, TLDR Dev, TLDR Data and the Latent Space issue on decision models. Aakash Gupta&#x27;s and Lenny&#x27;s newsletters and the other TLDR editions were seen by subject line only. No Dec 11 editions had arrived when this ran. Primary pages were fetched for the lead (Grab&#x27;s engineering post) and for every other item below. <a href="https://praveenjoshi01.github.io/daily-ai-brief/archive/">Archive</a></p>
+<p class="note">Eleven items. The lead is Grab&#x27;s Dec 9 engineering post on grading its analytics agent with an exam written by the analysts who own each topic. The first run passed 18 of 119 questions, or 15.1%. Four months later the score was 91.4%. The useful part for builders is the structure around the score: an answer contract on every question, a triage rule that checks the question before the agent, a named owner for every failure, and a five-axis radar that watches cost while correctness holds. The figures are Grab&#x27;s own. The post names no model, does not say how the grader works, and says the two scores are not a controlled comparison. Also today: Uber&#x27;s blind with-and-without test for agent skills, a Hugging Face benchmark for agent memory, Vercel&#x27;s yearly gateway report, and OpenAI&#x27;s per-query energy figures. Weaker-sourced items are marked.</p>
+<h2>Lead Story</h2>
+<div class="g">
+<div class="c lead">
+<span class="tag">LEAD</span> <span class="gr">Lead Story</span>
+<h3>Grab grades its analytics agent with an exam written by the analysts who own each topic: 15.1% correct on the first run, 91.4% four months later</h3>
+<p class="sub"><em>Grounding: Primary (Grab Tech blog, Xuejing Song and Raghav Garg, Dec 9; fetched) plus the TLDR Data summary (Dec 10). A search found no independent coverage yet. All figures are Grab&#x27;s own. The post names no model, does not say whether the grader is a model, a rule or a person, and says the exam and the model both changed between the two scores.</em></p>
+<p>Analysts wrote 119 questions about their own topics, each with an expected answer and source. The agent passed 18. Every case now carries a pass contract: a fixed date, a named source, the metric, filters and grain to check, and the queries shown. When a case fails, the case itself is checked first. The failure then goes to the owner of a document, a router or the agent. Skills that edit cases and documents can only propose a diff, and an analyst approves it. Context documents may never hold golden answers. A five-axis radar tracks tool calls, speed, tokens and dataset health next to correctness. In one test, splitting a flat folder of 13 documents cut median tokens 28% with the pass count unchanged.</p>
+<p class="why"><strong>Why it matters:</strong> The exam turned a list of observations into work with owners. If your agent answers from a body of knowledge, write the answer contract first and decide who fixes each kind of failure.</p>
+<p class="src">Sources: <a href="https://engineering.grab.com/part-1-grading-an-analytics-agent">Grab Tech: Part 1: Grading an analytics agent like an exam</a></p>
+</div>
+</div>
+<h2>Frontier Labs</h2>
+<div class="g">
+<div class="c">
+<span class="gr">Frontier Labs</span>
+<h3>Anthropic: Claude Fable 5.2 found a dwarf planet candidate beyond Neptune in public telescope data in just under five hours</h3>
+<p class="sub"><em>Grounding: Primary (Anthropic research post with astrophysics PhD student Nolan Koblischke, Dec 8; fetched) plus the TLDR AI summary. Anthropic&#x27;s account of its own model, and a single run. The MIT paper it cites was not read.</em></p>
+<p>Koblischke asked Claude to search public archives for Planet 9, with a bright dwarf planet as the fallback. Claude wrote its own shift-and-stack software and tried up to 25,000 paths per sky patch. It found an object estimated at 700 to 900 km across. The strongest check was a Subaru image that was held out of the orbit fit and showed the object where predicted. An MIT team found the same object independently in TESS data, and the two efforts were combined in one paper. It is still a candidate. Planet 9 was not found.</p>
+<p class="why"><strong>Why it matters:</strong> The verification is the part to copy: repeated detections across instruments, a held-out observation, and review by specialists before any claim.</p>
+<p class="src">Sources: <a href="https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data">Anthropic: Using Claude to find a new dwarf planet candidate</a></p>
+</div>
+<div class="c">
+<span class="gr">Frontier Labs</span>
+<h3>OpenAI puts the median ChatGPT or Codex query at 0.33 watt-hours, and the average at 2.9</h3>
+<p class="sub"><em>Grounding: Primary (OpenAI, Dec 9; fetched) plus the TLDR Dev summary. OpenAI&#x27;s own measurement from July 2026 request records, covering just over a quarter of its inference capacity.</em></p>
+<p>The gap between median and average comes from a small number of long jobs. Water used at the data center is 0.002 mL at the median and 0.97 mL on average. A query counts every step needed to answer it, plus cooling and spare equipment. Training, API traffic, chip manufacturing and data center construction are excluded. OpenAI puts training at about 2.43 Wh per query so far for one recent flagship model. As published, the 90th percentile for electricity (2.7 Wh) sits just below the average.</p>
+<p class="why"><strong>Why it matters:</strong> The average is about nine times the median, which is the shape agent workloads produce. If you report cost or energy per request, report both.</p>
+<p class="src">Sources: <a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/">OpenAI: How much water and electricity does AI use?</a></p>
+</div>
+</div>
+<h2>Research</h2>
+<div class="g">
+<div class="c">
+<span class="gr">Research</span>
+<h3>Hugging Face&#x27;s recall-eval: on real coding-agent sessions, keyword search misses the answer for 19% to 33% of questions before a reranker ever sees it</h3>
+<p class="sub"><em>Grounding: Primary (Hugging Face blog, David Corvoysier, Dec 9; fetched) plus the TLDR AI and TLDR Data summaries. The author&#x27;s own memory tool, funes, was tuned on this dataset, and the post says so.</em></p>
+<p>The benchmark has 676 questions across six sets in English, Chinese and Portuguese, with a scorer and a baseline tool. Four sets are coding-agent transcripts, which are mostly tool calls and results. Two are plain chat as a control. On the chat sets, BM25 finds the answer in its top 8 for 96% of questions. On one coding-agent set it manages 47%, and rerankers lift that to between 54% and 58% against a ceiling of 67%. Grouping messages into exchanges adds 15 to 30 points on the coding-agent sets. Reply size is scored too, so a tool cannot win by returning whole transcripts.</p>
+<p class="why"><strong>Why it matters:</strong> Memory benchmarks built on chat logs overstate how well retrieval works on agent traces. Check whether the answer is in the candidate pool before you tune the reranker.</p>
+<p class="src">Sources: <a href="https://huggingface.co/blog/recall-eval">Hugging Face: Introducing recall-eval</a></p>
+</div>
+<div class="c">
+<span class="tag w">SINGLE SOURCE</span> <span class="gr">Research</span>
+<h3>Hatchery: an agent running SQL and full-text search over its raw event log scored 85.7% on DolphinBench for $4.73, ahead of six memory systems</h3>
+<p class="sub"><em>Grounding: Single source: Hatchery&#x27;s blog (Arjun Kumar, Dec 2; fetched) plus the TLDR Data summary. A vendor&#x27;s own experiments. Two competitor scores are self-reported, and the benchmark pages were not fetched.</em></p>
+<p>Every turn is appended to a log, with no summarising step, and the agent searches it with a few tools. The post lists the next system at 84.0% for $11.84 and the others from $61 to $143. Gains from stronger models grew with history size. A background wiki written after each task helped weaker models and added little or nothing for the strongest. The claim is not uniform: on LongMemEval V2 the raw-log system scored 79.8%, behind another system at 81.2%. Latency is not reported, and the three-tier design the post proposes is untested.</p>
+<p class="why"><strong>Why it matters:</strong> Before you add a memory product, test the plain version: keep the full log and give the agent a search tool. Measure latency yourself, since the post does not.</p>
+<p class="src">Sources: <a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory">Hatchery: The bitter lesson for agent memory</a></p>
+</div>
+<div class="c">
+<span class="tag w">SINGLE SOURCE</span> <span class="gr">Research</span>
+<h3>A Latent Space test of three decision models as tool-call guards: all score 99.7% on the main set, and miss 13.8% to 43.1% of attacks on a hard tier</h3>
+<p class="sub"><em>Grounding: Single source: Latent Space newsletter (Katrina Rai, Dec 10; read in the inbox and on the web). One author&#x27;s study on 1,135 labelled tool calls. The study&#x27;s repository and the leaderboards it cites were not opened.</em></p>
+<p>The guard decides whether each tool call matches what the user asked for. With tool results visible, Gemini Decision 1, Jev 1.14 and Clef were each correct on 99.7% of 1,019 main rows. On 116 hard rows, where each hijack has a legitimate twin, Gemini missed 13.8% of attacks at the default threshold, Clef 20.7% and Jev 43.1%. Jev gave identical answers on repeat calls for 33.6% of rows. With attacker text hidden, Gemini blocked 6.1% of legitimate calls. Cost per million decisions came to $23 for Jev, $37 for Gemini and $91 for Clef.</p>
+<p class="why"><strong>Why it matters:</strong> A single accuracy number hides the two errors that matter. Split misses from false blocks, and test whether the same call gets the same score twice.</p>
+<p class="src">Sources: <a href="https://lspace.beehiiv.com/p/decision-models-security">Latent Space: Decision Models for Security</a></p>
+</div>
+</div>
+<h2>Engineering &amp; Tooling</h2>
+<div class="g">
+<div class="c">
+<span class="gr">Engineering &amp; Tooling</span>
+<h3>Uber tests each agent skill by replaying prompts with and without it: for a warehouse-query skill, the version with the skill won 87% of blind comparisons</h3>
+<p class="sub"><em>Grounding: Primary (Uber Engineering, Mager, Varbedian and Medisetty, Nov 23; fetched) plus InfoQ&#x27;s report (Eran Stiller, Dec 9; fetched) and the TLDR Data summary. Uber&#x27;s own figures. The post is 18 days old and resurfaced this week.</em></p>
+<p>A judge picks the better answer without knowing which run used the skill. Runs without the warehouse skill made 13% more tool calls, had six times as many tool errors and took 31% longer. Uber&#x27;s catalogue grew from 1 skill to more than 5,000 in a year, with about 100 always on, and skills were invoked more than 1 million times in one month. The eval suite is about 5% golden cases, 80% real prompts graded on trajectory and 15% judged by the author. Uber says an eval that passes 70% to 90% of runs can tell you more than one that always passes.</p>
+<p class="why"><strong>Why it matters:</strong> A skill is a claim that the agent does better with it. The paired run tests that claim, and it should be repeated when the model changes.</p>
+<p class="src">Sources: <a href="https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/">Uber Engineering: How Uber Evals 1 Million Agent Skill Invocations a Month</a> · <a href="https://www.infoq.com/news/2026/12/uber-agent-skills/">InfoQ: How Uber Tests Whether Agent Skills Improve Results</a></p>
+</div>
+<div class="c">
+<span class="gr">Engineering &amp; Tooling</span>
+<h3>OpenAI&#x27;s mcpfs mounts MCP servers as a read-only filesystem, so tools run as shell scripts and resources open with Unix tools</h3>
+<p class="sub"><em>Grounding: Primary (GitHub README; fetched) plus the TLDR Dev summary. The README calls it a developer demo that is not production ready.</em></p>
+<p>Resources appear as files. Each tool is an executable script that takes named options or JSON, and --help prints its schema. A search command covers the catalogue. It runs on Linux only, through FUSE or virtio-fs for a guest VM. There is no mapping for prompts, sampling or interactive OAuth. Tool calls time out after five seconds, and the README warns that a timed-out tool may already have changed remote state. The license is Apache 2.0.</p>
+<p class="why"><strong>Why it matters:</strong> Agents already know files and shell. This is a small test of whether that interface can stand in for loading tool definitions into context.</p>
+<p class="src">Sources: <a href="https://github.com/openai/mcpfs">GitHub: openai/mcpfs</a></p>
+</div>
+<div class="c">
+<span class="gr">Engineering &amp; Tooling</span>
+<h3>Cohere releases Transcribe 2 under Apache 2.0: a 2B-parameter speech model at 4.39% English word error rate, and a 450M Nano at 5.22%</h3>
+<p class="sub"><em>Grounding: Primary (Cohere blog, Dec 7; fetched) plus the TLDR Dev summary. Benchmarks are reported by Cohere, citing the Hugging Face Open ASR Leaderboard. The leaderboard was not fetched.</em></p>
+<p>Both models cover 14 languages with word-level timestamps and automatic language detection. Weights are on Hugging Face. Cohere reports 13.26% word error rate on the noisy multi-speaker CHiME-6 set and 7.77% on long-form English. Timestamps cut throughput by about 8% on the large model and 20% on Nano. On the six-language European average, Cohere&#x27;s own table places ElevenLabs Scribe v3 slightly ahead, at 2.45% against 2.55%.</p>
+<p class="why"><strong>Why it matters:</strong> An open-weight option for the speech step of a voice agent that you can run on your own hardware. Test it on your own audio, since the published numbers are the vendor&#x27;s.</p>
+<p class="src">Sources: <a href="https://cohere.com/blog/transcribe-2">Cohere: Introducing Transcribe 2</a></p>
+</div>
+</div>
+<h2>Industry</h2>
+<div class="g">
+<div class="c">
+<span class="gr">Industry</span>
+<h3>Vercel&#x27;s AI Gateway year in review: agent-shaped traffic was about 89% of November spend, and open-weight models rose from 7% to 62% of tokens</h3>
+<p class="sub"><em>Grounding: Primary (Vercel blog, Amelia Charles and Eric Dodds, Dec 9; fetched) plus the TLDR Dev summary. One gateway&#x27;s paid traffic. Spend is estimated at list prices, and the agent figures exclude the three largest teams.</em></p>
+<p>The data runs from December 2025 through November 2026. Anthropic led spend every month while its share fell from 69% to 40%. Open-weight models took 62% of tokens and about 31% of spend in November. In a typical agent setup, 86% of input was cached context, against 12% for chat apps. Models under three months old received 65% of November requests. About three in four older models lost at least half their spend share within a month of a successor&#x27;s launch. The direction matches the OpenRouter report covered here yesterday.</p>
+<p class="why"><strong>Why it matters:</strong> Two gateways now show the same shape: agents dominate spend and most of their input is cache reads. Design prompts for cache hits and keep model switching cheap.</p>
+<p class="src">Sources: <a href="https://vercel.com/blog/the-state-of-production-ai-in-2026">Vercel: The State of Production AI in 2026</a></p>
+</div>
+<div class="c">
+<span class="gr">Industry</span>
+<h3>Apollo Research reorganises around scheming assessments run inside AI developers, covering training runs, evaluations and oversight</h3>
+<p class="sub"><em>Grounding: Primary (Apollo Research blog, Dec 9; fetched) plus the TLDR AI summary. A program announcement with few new results.</em></p>
+<p>An embedded team works inside developers with access to training runs and internal deployments. The three assessments ask whether training rewarded scheming, whether the developer&#x27;s evaluations would catch a scheming model, and whether monitoring would detect one acting internally. Apollo names an OpenAI pilot and red-teaming of Claude Code auto mode with Anthropic. It says its evaluations have appeared in more than 20 system cards. It also says current assessments answer only a small fraction of what an adequate one would, and that a negative result can mean the test could not see the behaviour.</p>
+<p class="why"><strong>Why it matters:</strong> The three questions apply to any agent you run with real permissions. The second is the cheapest to ask: would your evals notice if the agent behaved differently when tested?</p>
+<p class="src">Sources: <a href="https://www.apolloresearch.ai/blog/scheming-assessments">Apollo Research: Scheming Assessments</a></p>
+</div>
+</div>
+<p class="sub">Dropped from today&#x27;s list: Claude Explore (9to5Mac, not fetched), Midjourney V9, Ideogram 4.6 Dev, FLUX 3.1 Video, Tinker Serving, ChatGPT dots email addresses, Gemini agents in Workspace, the EU report on manipulation risks, Quanta&#x27;s Yang-Mills story, the 1M-token ceiling essay and LLM Gateway&#x27;s usage report (TLDR AI only, not fetched); MiniMax Code (README fetched, but the technical report behind its 57% token claim was not read); LangChain&#x27;s essay on ticketing systems for agents (fetched; an opinion piece with no data); and Confine&#x27;s verified inference, Astronomer&#x27;s orchestration essay, Wix&#x27;s DBA assistant, Google&#x27;s Anneal and the Pico signals library (TLDR Data or TLDR Dev only, not fetched).</p>
+<p class="sub">Deep dive: <a href="https://praveenjoshi01.github.io/daily-ai-brief/archive/2026-12-11/medium_article_2026-12-11.md">article</a> · <a href="https://praveenjoshi01.github.io/daily-ai-brief/archive/2026-12-11/diagram_2026-12-11.png">diagram</a> · <a href="https://praveenjoshi01.github.io/daily-ai-brief/archive/2026-12-11/linkedin_post_2026-12-11.md">LinkedIn post</a> · <a href="https://praveenjoshi01.github.io/daily-ai-brief/archive/2026-12-11/headlines.md">headlines.md</a></p>
+</body></html>
