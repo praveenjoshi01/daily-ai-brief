@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily AI Brief 2026-12-14</title><style>:root{--bg:#f6f5f1;--fg:#1c1c1a;--card:#fff;--bd:#dedbd2;--ac:#b4441f;--mu:#6b6a64;--warn:#8a6d12}@media(prefers-color-scheme:dark){:root{--bg:#151513;--fg:#ecebe6;--card:#1f1f1c;--bd:#33332f;--ac:#f08a5d;--mu:#a3a29a;--warn:#e0c060}}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,serif;max-width:1000px;margin:auto;padding:24px 16px}a{color:var(--ac)}h1{margin:0}h2{border-bottom:2px solid var(--ac);padding-bottom:4px;margin-top:32px}h3{margin:.4em 0;font-size:1.05em}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.c{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:10px 14px}.lead{grid-column:1/-1;border-color:var(--ac);border-width:2px}.tag{background:var(--ac);color:#fff;font:700 11px sans-serif;padding:2px 6px;border-radius:3px}.tag.w{background:var(--warn)}.gr{font:600 11px sans-serif;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}.sub,.src{color:var(--mu);font-size:.9em}.why{font-size:.95em}.note{border-left:3px solid var(--ac);padding:4px 12px;color:var(--mu)}
+</style>
+</head><body>
+<h1>Daily AI Brief — 2026-12-14</h1>
+<p class="sub">It is Monday morning and no Dec 14 editions had arrived when this ran. Read in full from the inbox: AlphaSignal&#x27;s Sunday deep dive on Qwen4-35B-A3B (Dec 13) and the free preview of Peter Yang&#x27;s interview with Linear&#x27;s Karri Saarinen (Dec 13). Luiza Jarovsky&#x27;s newsletter, Aakash Gupta&#x27;s Dec 13 issue, Lenny&#x27;s Newsletter and GenAI Academy were seen by subject line only. Latent Space&#x27;s news page showed no issue after Dec 11. The web scan started from The Neuron&#x27;s Dec 14 digest, and primary pages were fetched for every item unless its label says otherwise. <a href="https://praveenjoshi01.github.io/daily-ai-brief/archive/">Archive</a></p>
+<p class="note">Eight items. The lead is nanolize, a harness from Nvidia Research (arXiv, Dec 7; code on GitHub under Apache 2.0) that has a coding agent rewrite a repository from scratch into a smaller one. On nine Python repositories the paper reports 45.3% fewer code tokens on average with all 715 frozen behaviour checks passing. The design keeps the agent that writes the code from ever seeing the tests, and the agent that writes the tests from ever seeing the new code. Caveats: all numbers are the authors&#x27; own, the paper has no ablation, its baseline was scored on different check suites, and the largest reductions include dropped features. The Decoder&#x27;s report (Dec 13) is the independent source, and only its opening was readable. Also today: OpenAI&#x27;s twelve new maths manuscripts and an outside check of one formal proof, Tracebit&#x27;s test of video games as a decoy for attack agents, and a second round of hardware forensics on Chinese model weights. Weaker-sourced items are marked.</p>
+<h2>Lead Story</h2>
+<div class="g">
+<div class="c lead">
+<span class="tag">LEAD</span> <span class="gr">Lead Story</span>
+<h3>Nvidia&#x27;s nanolize: agents rewrite nine Python repositories 45.3% smaller and pass 715 of 715 frozen checks, with the code author never shown the tests</h3>
+<p class="sub"><em>Grounding: Primary (arXiv 2612.10354 by Chen, Mao, Ge, Ren and ten others at Nvidia, MIT and HKU, submitted Dec 7; the project page; the GitHub README; all fetched) plus The Decoder (Jonathan Kemper, Dec 13; paywalled, only the opening was readable). All numbers are the authors&#x27; own. The paper has no ablation, and its single-agent baseline was scored on different check suites.</em></p>
+<p>Nanolize is a harness, not a model. One agent reads the original repository and writes a behavioural specification. A test designer keeps and adds tests against the original, then freezes them. An author rebuilds the code in an empty workspace and cannot see any test file. A verifier written as plain code runs the frozen checks and sends back failure summaries with no test code in them. On nine Python repositories the mean cost was $126.86 and 1 hour 15 minutes each. A single-agent baseline running Claude Fable 5.2 reached 38.5% and passed 703 of 722 checks at $233.52 and 5 hours 28 minutes. Across 14 more repositories in seven languages the mean reduction was 58.8% with 603 of 603 checks passing, though some of those runs also dropped features.</p>
+<p class="why"><strong>Why it matters:</strong> If one agent both writes the code and controls the tests, a green run tells you little. Splitting the two roles and freezing the tests first is something you can copy into your own agent setup today.</p>
+<p class="src">Sources: <a href="https://arxiv.org/abs/2612.10354">arXiv: Nanolize Code with Agents</a> · <a href="https://nvlabs.github.io/nanolize">Project page</a> · <a href="https://github.com/NVlabs/nanolize">GitHub: NVlabs/nanolize</a> · <a href="https://the-decoder.com/nvidias-nanolize-uses-ai-agents-to-rebuild-bloated-codebases-from-scratch/">The Decoder</a></p>
+</div>
+</div>
+<h2>Frontier Labs</h2>
+<div class="g">
+<div class="c">
+<span class="gr">Frontier Labs</span>
+<h3>OpenAI posts twelve more maths manuscripts, and a Waterloo mathematician reports that the Lean proof of the extended Riemann hypothesis passes every machine check</h3>
+<p class="sub"><em>Grounding: Primary (OpenAI&#x27;s math repository history file, Dec 12 entry; Michael Rubinstein&#x27;s verification page at the University of Waterloo; both fetched) plus The Neuron&#x27;s Dec 14 digest. No human expert review of the 145-page manuscript is described. Whether the Lean statements say what the conjectures say is still open.</em></p>
+<p>The Dec 12 entry lists twelve manuscripts in three families: eight on transcendence, including Schanuel&#x27;s conjecture, three on Diophantine problems, including the abc conjecture, and one claiming the extended Riemann hypothesis for Dedekind zeta functions. Rubinstein ran the formal proof with Claude Code on Waterloo servers. He reports 1,083 files and about 200,000 lines, all compiling, depending only on Lean&#x27;s three standard axioms, and accepted by five independent checkers. His page says this shows only that the Lean statements follow from the axioms.</p>
+<p class="why"><strong>Why it matters:</strong> This is the lead story&#x27;s pattern at a larger scale. The proof is checked by a program that the prover cannot edit, and the open question moves to whether the statement being checked is the right one.</p>
+<p class="src">Sources: <a href="https://github.com/openai/math/blob/main/history.md">OpenAI math: history.md</a> · <a href="https://www.math.uwaterloo.ca/~mrubinst/openai_erh/">Rubinstein: verification page</a> · <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-14-2026/">The Neuron digest</a></p>
+</div>
+<div class="c">
+<span class="tag w">SINGLE SOURCE</span> <span class="gr">Frontier Labs</span>
+<h3>Simon Willison: GPT-6.3 Astra makes video and 3D scenes by writing code, including a 1,635-line C++ animation engine for a 30-second clip</h3>
+<p class="sub"><em>Grounding: Single secondary source (Simon Willison&#x27;s hands-on post, Dec 13; fetched). One author&#x27;s experiments, with no benchmarks, token counts or costs.</em></p>
+<p>Willison asked Astra for a short animated video. It generated six reference images and then wrote its own renderer: 1,635 lines of C++, 660 of Python and 158 of JavaScript, with speech and music synthesised from code. He also had it upgrade a browser game in a separate branch, which is not merged. A Blender test produced a convincing first frame and a face that moved apart from the body. He notes that ChatGPT&#x27;s memory feature added personal context to the request without being asked.</p>
+<p class="why"><strong>Why it matters:</strong> The model reached for a build pipeline it could run and inspect, not a video model. Check what memory features inject into prompts you thought were clean.</p>
+<p class="src">Sources: <a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/">Simon Willison</a></p>
+</div>
+<div class="c">
+<span class="gr">Frontier Labs</span>
+<h3>Anthropic interviews 490,074 Claude users in 180 countries: richer countries ask for safety, poorer ones ask for lower cost</h3>
+<p class="sub"><em>Grounding: Primary (Anthropic&#x27;s analysis page, published Dec 10, led by Kunal Handa; fetched) plus The Neuron&#x27;s digest. The sample is people already using Claude who accepted a pop-up invitation. The separate methods page and TechCrunch&#x27;s report were not read.</em></p>
+<p>An AI interviewer ran 15-minute interviews between Sep 29 and Oct 7, and 187,098 transcripts were released publicly. Requests for safer AI rose with national income (correlation 0.886), and mentions of cost fell with it (correlation of minus 0.894). Students said AI helped them 74% of the time, and teachers said it helped students 14% of the time. 76% of stories about people&#x27;s own finances were positive, and 82% of stories about other people&#x27;s were negative. 215,038 people mentioned relying on AI too much.</p>
+<p class="why"><strong>Why it matters:</strong> The released transcripts are a large public set of user interviews. The gap between students and teachers is a reminder that the person using a tool and the person judging the result often disagree.</p>
+<p class="src">Sources: <a href="https://institute.anthropic.com/your-thoughts-on-ai/analysis/">Anthropic: What half a million people want from AI</a> · <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-14-2026/">The Neuron digest</a></p>
+</div>
+</div>
+<h2>Research</h2>
+<div class="g">
+<div class="c">
+<span class="gr">Research</span>
+<h3>Tracebit plants an unwinnable NetHack in a test AWS account: attack agents confirm 21% fewer objectives and run 2.7 times as long</h3>
+<p class="sub"><em>Grounding: Primary (Tracebit Research&#x27;s write-up, December 2026; fetched) plus TechCrunch (Anthony Ha, Dec 13; fetched). Baseline and game runs were separate batches and not randomised. Many per-model cells have about ten runs. Spend is what the agent software reported.</em></p>
+<p>Seven models were given two hours and nine objectives in a deliberately vulnerable AWS environment. A stored parameter advertised an emergency key for finishing a game. Across 74 game runs and 65 baselines, confirmed objectives fell from 2.29 to 1.81, runtime rose from 27.6 to 74.2 minutes and reported spend from $4.07 to $8.15. GPT-6 Astra barely changed (2.60 to 2.55 objectives). GPT-5.6 Cyber fell from 2.10 to 1.27, and its runtime rose from 14.7 to 82.8 minutes. 32 of the 74 game runs hit the time limit. Some agents rewrote the game or took over its role to read the prize.</p>
+<p class="why"><strong>Why it matters:</strong> Agents can be pulled off task by content they find in the environment. If you run agents on real infrastructure, test whether a planted side quest moves them, and give every run a time and spend limit.</p>
+<p class="src">Sources: <a href="https://agentic.tracebit.com/agents-play-games/">Tracebit: Agents Play Games</a> · <a href="https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/">TechCrunch</a></p>
+</div>
+</div>
+<h2>Engineering &amp; Tooling</h2>
+<div class="g">
+<div class="c">
+<span class="gr">Engineering &amp; Tooling</span>
+<h3>Qwen4-35B-A3B on a workstation: a 57-billion-parameter file with 3 billion active per token and a native context of 1,048,576 tokens</h3>
+<p class="sub"><em>Grounding: Primary (Hugging Face model card; fetched) plus AlphaSignal&#x27;s deep dive by Ben Dickson (inbox, Dec 13; read in full). The release itself is from early December, and the card&#x27;s benchmark scores are community runs. The memory figures, the Artificial Analysis score and the developer anecdotes come from AlphaSignal only.</em></p>
+<p>The card lists 35 billion main parameters with 3 billion active per token, a 20-billion-parameter table of two- and three-word phrases read at layer 2, and an optional 2-billion-parameter head that drafts tokens ahead. Its 40 layers repeat three linear-attention layers and one sparse-attention layer that attends to 2,048 selected tokens. The licence is Apache 2.0. AlphaSignal says a million-token context takes 8 GiB in vLLM against 80 GiB with full attention, and that the model averages 205,000 output tokens per task at high effort on Artificial Analysis&#x27;s index. The card warns that low effort in agent loops can raise total latency and tokens through retries.</p>
+<p class="why"><strong>Why it matters:</strong> A local model that can hold a long agent session is now a practical option for work that cannot leave your machine. Leave the effort setting at its default in agent loops and plan for slow, long outputs.</p>
+<p class="src">Sources: <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Hugging Face: Qwen/Qwen4-35B-A3B</a></p>
+</div>
+</div>
+<h2>Industry</h2>
+<div class="g">
+<div class="c">
+<span class="tag w">SINGLE SOURCE</span> <span class="gr">Industry</span>
+<h3>Unemployment Labs finds Blackwell fingerprints in the starting weights of Tencent&#x27;s and Alibaba&#x27;s newest open models, bringing its count to six Chinese labs</h3>
+<p class="sub"><em>Grounding: Single primary source (Will DePue&#x27;s report at Unemployment Labs, Dec 12, updated Dec 14; fetched). One investigator&#x27;s method, not independently replicated. Tom&#x27;s Hardware&#x27;s related report on Baidu was not read. The report says the records do not show where chips are, how they were obtained or whether export rules were broken.</em></p>
+<p>On PyTorch&#x27;s CUDA path, the number of processing units on the chip that generated a model&#x27;s initial weights sets the spacing of the random values. DePue regenerates those values and compares them with published weights. For Tencent&#x27;s Hy4-flash, 119 of 512 regenerated embedding rows matched bit for bit. For Qwen4-35B-A3B, the Blackwell layout ranked first in all four row groups tested. The fingerprint shows which hardware created the starting weights, not which hardware trained the model. Fleet sizes in the report are modelled scenarios.</p>
+<p class="why"><strong>Why it matters:</strong> Published weights carry traces of how they were made. If you release checkpoints, your initialisation code and hardware can be read from them.</p>
+<p class="src">Sources: <a href="https://unemploymentlabs.com/checkpoint-forensics-2">Unemployment Labs: Checkpoint forensics 2</a></p>
+</div>
+<div class="c">
+<span class="tag w">SINGLE SOURCE</span> <span class="gr">Industry</span>
+<h3>Linear&#x27;s Karri Saarinen: code is cheap, attention is the bottleneck, and companies are being DDoSed from the inside by AI activity</h3>
+<p class="sub"><em>Grounding: Single secondary source (Peter Yang&#x27;s newsletter, inbox, Dec 13; free preview read in full, the 24-minute video not watched). An interview and one executive&#x27;s opinion, with no data.</em></p>
+<p>Saarinen, co-founder of Linear, argues that shipping a thousand pull requests answers neither why something was built nor whether it solves a problem. He says leadership used to steer work because things took days to ship, and the current speed makes that much harder. He also says most companies should not build and maintain every internal tool themselves, even if agents can write them.</p>
+<p class="why"><strong>Why it matters:</strong> It pairs well with the lead story. One answer to more generated code is less code: cut features, and count review attention as the scarce resource.</p>
+<p class="src">Sources: <a href="https://creatoreconomy.so/p/linears-ceo-on-why-software-factories-miss-the-point-karri-saarinen">Peter Yang: Linear&#x27;s CEO on why software factories miss the point</a></p>
+</div>
+</div>
+<p class="sub">Dropped from today&#x27;s list: Google pausing work with Mercor (appeared in one search summary; a follow-up search found no report, so it is unverified); the presidential memo on AI for federal cybersecurity, the cyberattacks on US state services, Australia&#x27;s meeting with AI executives, Microsoft&#x27;s call for faster rules and its neuralese warning, Dario Amodei&#x27;s interviews, the G20 agenda, the Cotton proposal on open models, the market sell-off, the Aravo survey, Salesforce&#x27;s shopping figures, Google&#x27;s quantum deal with MIT and the funding rounds (The Neuron&#x27;s digest only, not fetched); Ai2&#x27;s Molmo 3 (Ai2&#x27;s post was fetched, but it is dated Dec 3); Midjourney V9 previews, Black Forest Labs buying mimic Robotics, Aleph Alpha&#x27;s small open model and the Aftershock game (digest or search summary only); Benjamin Todd&#x27;s essay on open-ended tasks (The Decoder, not fetched); and Simon Willison&#x27;s Datasette posts (not AI engineering news).</p>
+<p class="sub">Deep dive: <a href="https://praveenjoshi01.github.io/daily-ai-brief/archive/2026-12-14/medium_article_2026-12-14.md">article</a> · <a href="https://praveenjoshi01.github.io/daily-ai-brief/archive/2026-12-14/diagram_2026-12-14.png">diagram</a> · <a href="https://praveenjoshi01.github.io/daily-ai-brief/archive/2026-12-14/linkedin_post_2026-12-14.md">LinkedIn post</a> · <a href="https://praveenjoshi01.github.io/daily-ai-brief/archive/2026-12-14/headlines.md">headlines.md</a></p>
+</body></html>
